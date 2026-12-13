@@ -661,6 +661,17 @@ html.mobile .mbid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .setlist span{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;color:var(--muted)}
 .setlist span.now{background:var(--gold);border-color:var(--gold);color:#0C0D10}
 .setlist span.done{opacity:.45;text-decoration:line-through}
+/* big numbers always fit their column (e.g. Karthik 16,153 runs) */
+.big3{container-type:inline-size}
+.big3 div{min-width:0;overflow:hidden}
+.big3 b{white-space:nowrap;font-size:min(44px,9.5cqw)!important}
+.card .big3 b{font-size:min(26px,9.5cqw)!important}
+html.mobile .big3 b{font-size:min(34px,9.5cqw)!important}
+html.mobile body.docked .hero .big3 b{font-size:min(30px,9.5cqw)!important}
+html.mobile .card .big3 b{font-size:min(18px,9.5cqw)!important}
+.sm7 div{min-width:0;overflow:hidden}
+.sm7 b{white-space:nowrap}
+.rolechip,.poolchip{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif}
 </style>
 </head>
 <body>
@@ -706,7 +717,7 @@ const DEFAULT_PLAYERS=[
  ['Uday G','Batter',A,'RHB',['Classicist'],81,666,0,['50','13.06','90.74',96,8,'0/1','6.00']],
  ['Shiva','Batter',A,RAM,['Classicist'],44,320,1,['50*','13.33','83.99',35,3,'1/24','10.80']],
  ['Vasist','Wicket-keeper',A,ROB,['Classicist'],172,2300,3,['72','17.69','88.97',280,24,'1/6','8.64']],
- ['Karthik','Wicket-keeper',A,'LHB · Right-arm Leg Break',['Hard Hitter','Economist'],631,16153,350,['216','34.15','142.71',1973,451,'5/14','7.00']],
+ ['Karthik','All-rounder',A,'LHB · Right-arm Leg Break',['Hard Hitter','Economist'],631,16153,350,['216','34.15','142.71',1973,451,'5/14','7.00']],
  ['Raghu','Wicket-keeper',A,RAM,['Classicist','Aspirant'],144,2147,29,['63*','26.84','97.50',224,4,'4/20','8.29']],
  ['Vamshi','All-rounder',A,RAF,['Accumulator','Wildcard'],153,1484,125,['80*','20.05','105.92',152,4,'4/30','8.22']],
  ['Gowtham','All-rounder',A,ROB,['Accumulator','Wildcard'],158,2220,155,['78','21.76','115.63',256,35,'4/12','6.91']],
@@ -714,15 +725,15 @@ const DEFAULT_PLAYERS=[
  ['Somnath','All-rounder',A,RAM,['Accumulator','Wildcard'],147,2192,93,['88*','20.88','116.41',210,53,'4/42','7.86']],
  ['Praveen','All-rounder',A,RAM,['Classicist','Aspirant'],89,1048,41,['68','19.77','97.31',130,7,'4/25','8.52']],
  ['Bharadwaj','All-rounder',A,RAM,['Classicist','Wildcard'],182,1080,193,['74','21.60','97.04',105,1,'4/17','7.87']],
- ['Sai Kiran','All-rounder',A,RAM,['Destroyer','Aspirant'],195,5272,20,['222','29.29','163.32',685,196,'3/22','10.44']],
+ ['Sai Kiran','Batter',A,RAM,['Destroyer','Aspirant'],195,5272,20,['222','29.29','163.32',685,196,'3/22','10.44']],
  ['Madhu','Bowler',A,RLB,['Accumulator','Wildcard'],63,480,82,['69*','14.55','104.58',52,8,'4/16','7.34']],
  ['Krishna','Bowler',A,RAF,['Hard Hitter','Wildcard'],91,215,107,['29','7.41','83.66',16,2,'4/18','7.87']],
  ['Anil','Bowler',A,RAF,['Accumulator','Wildcard'],123,81,152,['15','6.23','73.64',7,1,'4/11','8.32']],
  ['Vyas','Bowler',A,RAM,['Steady Batter','Wildcard'],150,149,184,['35','7.45','83.71',17,0,'4/5','6.78']],
  ['Viswanth','Batter',B,RAM,['Accumulator','Aspirant'],77,435,12,['42*','10.88','85.97',33,5,'2/23','10.63']],
- ['Khaleem (KF)','Batter',B,RAM,['Hard Hitter','Wildcard'],121,3296,78,['113','34.69','154.31',390,156,'3/17','7.35'],'Hitter, Medium'],
+ ['Khaleem (KF)','All-rounder',B,RAM,['Hard Hitter','Wildcard'],121,3296,78,['113','34.69','154.31',390,156,'3/17','7.35'],'Hitter, Medium'],
  ['Aditya E','Batter',B,RAM,['Classicist'],91,771,null,['83*','15.73','102.66',98,9,'—','—']],
- ['Adi','Batter',B,ROB,['Accumulator','Wildcard'],236,4421,102,['105*','25.26','125.13',467,105,'4/27','8.16']],
+ ['Adi','All-rounder',B,ROB,['Accumulator','Wildcard'],236,4421,102,['105*','25.26','125.13',467,105,'4/27','8.16']],
  ['Abhilash','All-rounder',B,RAM,['Accumulator','Aspirant'],71,1118,19,['85*','23.79','100.90',113,17,'3/55','9.09']],
  ['Raja','All-rounder',B,RLB,['Accumulator','Economist'],220,3708,228,['108','22.34','119.50',360,90,'6/24','6.28']],
  ['Srikanth anna','All-rounder',B,RAM,['Accumulator','Aspirant'],70,1545,62,['68','28.09','122.04',190,19,'4/6','6.50']],
@@ -745,8 +756,8 @@ const RI={'Batter':'','Wicket-keeper':'','All-rounder':'','Bowler':''};
 const IC=d=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const I_GAVEL=IC('<path d="m14 13-7.5 7.5a2.1 2.1 0 0 1-3-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/>'),I_UNDO=IC('<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'),I_PAUSE=IC('<path d="M9 5v14M15 5v14"/>'),I_PLAY=IC('<path d="m7 4 13 8-13 8z"/>'),I_TROPHY=IC('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>'),I_ARROW=IC('<path d="M5 12h14M13 6l6 6-6 6"/>');
 const RS={'Batter':'BAT','Wicket-keeper':'WK','All-rounder':'AR','Bowler':'BOWL'};
-const LIMITS={[A]:{total:[10,12],'Batter':[4,4],'Wicket-keeper':[1,2],'All-rounder':[3,4],'Bowler':[2,2]},
-              [B]:{total:[8,10],'Batter':[1,2],'Wicket-keeper':[0,0],'All-rounder':[2,3],'Bowler':[4,6]}};
+const LIMITS={[A]:{total:[10,12],'Batter':[4,5],'Wicket-keeper':[1,1],'All-rounder':[3,4],'Bowler':[2,2]},
+              [B]:{total:[8,10],'Batter':[1,1],'Wicket-keeper':[0,0],'All-rounder':[2,4],'Bowler':[4,6]}};
 const SQUAD=20,DAYS=10,PER_DAY=4,AUCTION_POOLS=[A,B];
 
 // ================= STATE =================
@@ -757,10 +768,12 @@ function freshPlayers(){return DEFAULT_PLAYERS.map((d,i)=>({id:i+1,pk:d[0],n:REN
 function defaults(){return{v:3,
   settings:{title:'CSPL Season 3',cur:'₹',purse:10000000,base:100000,mins:5,inc:'0:25k,5L:50k,20L:1L',reserve:true,sound:true,adate:'To be announced soon',venue:'To be announced soon'},
   teams:[{name:'CS VIKINGS',color:'#4b80ec'},{name:'Cool Finishers',color:'#e0485c'}],
-  players:freshPlayers(),started:false,phase:'idle',cur:null,bids:[],day:1,daySold:0,dayLots:0,lot:0,saleNo:0,
+  players:freshPlayers(),mig_arB:true,mig_A2:true,started:false,phase:'idle',cur:null,bids:[],day:1,daySold:0,dayLots:0,lot:0,saleNo:0,
   log:[],snaps:[],pre:null,result:null,timerEnd:null,pick:null,unsoldRound:false,changes:[]}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save in this browser — use Export backup')}}
-function load(){try{const j=localStorage.getItem(KEY);if(j){S=JSON.parse(j);S.settings.reserve=true;return}}catch(e){}S=defaults()}
+function migrate(o){if(!o||!Array.isArray(o.players)||o.mig_arB)return o;o.players.forEach(p=>{if((p.pk==='Khaleem (KF)'||p.pk==='Adi')&&p.pool===B&&p.r==='Batter'){p.r='All-rounder';if(p.slot&&p.slot.r==='Batter')p.slot.r='All-rounder'}});o.mig_arB=true;return o}
+function migrate2(o){if(!o||!Array.isArray(o.players)||o.mig_A2)return o;const mv={'Sai Kiran':['All-rounder','Batter'],'Karthik':['Wicket-keeper','All-rounder']};o.players.forEach(p=>{const m=mv[p.pk];if(m&&p.pool===A&&p.r===m[0]){p.r=m[1];if(p.slot&&p.slot.r===m[0])p.slot.r=m[1]}});o.mig_A2=true;return o}
+function load(){try{const j=localStorage.getItem(KEY);if(j){S=migrate2(migrate(JSON.parse(j)));S.settings.reserve=true;return}}catch(e){}S=defaults()}
 load();
 
 // ================= HELPERS =================
@@ -1119,7 +1132,7 @@ function renderRules(){const n=(pool,r)=>S.players.filter(p=>p.pool===pool&&p.r=
   $('#v-rules').innerHTML=`<div class="panel rules"><h2>Auction rules</h2>
   <h3>Team size</h3><p>2 teams. Each must finish with <b>exactly ${SQUAD} players</b>: 10–12 from Pool A plus 8–10 from Pool B, adding up to ${SQUAD} (11 + 9, 10 + 10 or 12 + 8).</p>
   <div class="two"><div><h3>Pool A (per team)</h3>${tbl(A)}</div><div><h3>Pool B (per team)</h3>${tbl(B)}</div></div>
-  <p>You cannot fill every Pool B role to its max (2 + 3 + 6 = 11) — a team can have at most 10 Pool B players.</p>
+  <p>You cannot fill every Pool B role to its max (1 + 4 + 6 = 11) — a team can have at most 10 Pool B players.</p>
   <h3>Unsold players</h3><ul><li>Unsold players are auctioned again at the end, once every other player has gone under the hammer.</li></ul>
   <h3>Bidding</h3><ul><li>Players are drawn <b>set by set</b>: Pool A batters, wicket-keepers, all-rounders, bowlers — then Pool B in the same order. Inside each set the next player is picked <b>at random</b> when the auctioneer presses NEXT PLAYER.</li><li>Each player gets <b>${S.settings.mins||5} minutes</b>. When time is up, the auctioneer marks him Sold or Unsold — nothing happens automatically.</li><li>Highest bid wins. A team that would break its limits, or leave either team unable to finish a valid ${SQUAD}, cannot bid — a pop-up says so before bidding.</li><li>If only one team can take a player, he goes to that team (base price if no bid).</li></ul>
   <h3>Purse rule</h3><ul><li>Each team must always keep enough purse to buy all its remaining squad slots at the base price (${fmt(S.settings.base)} each).</li><li>So a team's <b>max bid</b> = purse left − base price × (slots still to fill after this player). Each team panel shows it, and a bid above it is not allowed.</li></ul>
@@ -1218,7 +1231,7 @@ function exportB(force){
 function importB(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>{const f=i.files[0];if(!f)return;f.text().then(t=>{let o;
   try{o=JSON.parse(t);if(!o||!Array.isArray(o.players)||!Array.isArray(o.teams)||o.teams.length<2)throw 0}catch(e){modal('Import failed','<p>That file is not a CSPL auction backup.</p>');return}
   const meta=o._backup||{};delete o._backup;
-  const N=Object.assign(defaults(),o);N.settings=Object.assign(defaults().settings,o.settings||{});N.settings.reserve=true;
+  migrate(o);migrate2(o);const N=Object.assign(defaults(),o);N.settings=Object.assign(defaults().settings,o.settings||{});N.settings.reserve=true;
   const sold=N.players.filter(p=>p.status==='sold').length;
   const when=meta.at?new Date(meta.at).toLocaleString():'unknown time';
   const stage=!N.started?'not started':N.phase==='live'?'a player on the block':N.phase==='captains'?'choosing captains':N.phase==='done'?'auction complete':'between lots';
