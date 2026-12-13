@@ -672,6 +672,63 @@ html.mobile .card .big3 b{font-size:min(18px,9.5cqw)!important}
 .sm7 div{min-width:0;overflow:hidden}
 .sm7 b{white-space:nowrap}
 .rolechip,.poolchip{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif}
+/* ---------- Captain's View ---------- */
+.cvtabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.cvtab{display:flex;align-items:center;gap:12px;background:var(--s1);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;padding:12px 16px;text-align:left;color:var(--muted);min-height:64px}
+.cvtab .crest{width:38px;height:38px;font-size:17px;border-radius:9px}
+.cvtab b{font-family:var(--cd);font-size:26px;font-weight:800;color:var(--text);text-transform:uppercase;line-height:1;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cvtab small{font-size:13px;font-weight:700}
+.cvtab.on{background:color-mix(in srgb,var(--c) 16%,var(--s1));border-color:var(--c);color:var(--text)}
+.cvsum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.cvsum div{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.cvsum b{display:block;font-family:var(--cd);font-size:30px;font-weight:800;line-height:1;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cvsum b.hl{color:var(--gold)}
+.cvgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.cvh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.cvh h2{margin:0;font-family:var(--cd);font-size:28px;font-weight:800;text-transform:uppercase}
+.cvh span{color:var(--muted);font-size:13px}
+.cvpool{margin-bottom:18px}
+.cvpool>.lbl{margin:0 0 8px}
+.slot{background:var(--s1);border:1px solid var(--line);border-left:4px solid var(--rc);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.slothd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.slothd h3{margin:0;font-family:var(--cd);font-size:22px;font-weight:800;text-transform:uppercase;flex:1;min-width:0}
+.slothd .have{font-size:13px;color:var(--muted)}.slothd .have b{color:var(--text)}
+.need{border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;letter-spacing:.8px;white-space:nowrap}
+.need.must{background:rgba(242,179,61,.16);color:var(--warn)}
+.need.opt{background:rgba(79,224,168,.13);color:var(--ok)}
+.need.full{background:#22252D;color:var(--dim)}
+.avl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.avl button{display:flex;align-items:center;gap:8px;background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:5px 10px 5px 5px;text-align:left;max-width:100%}
+.avl button:hover{border-color:var(--line2)}
+.avl .av{width:30px;height:30px;border-radius:7px;font-size:12px}
+.avl b{font-size:13px;font-weight:700;white-space:nowrap}
+.avl small{display:block;font-size:11px;color:var(--muted);white-space:nowrap}
+.avl button.no{opacity:.4}
+.avl button.live{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.avl em{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.6px;color:#0C0D10;background:var(--gold);border-radius:4px;padding:1px 5px;margin-left:4px}
+.avl .none{color:var(--dim);font-size:13px;padding:4px 0}
+.cvsq{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.cvsq h4{margin:14px 0 4px;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.cvsq h4:first-of-type{margin-top:4px}
+.cvsq .rr{cursor:pointer}
+html.mobile .cvtabs{gap:8px}
+html.mobile .cvtab{padding:10px 10px;gap:8px;min-height:56px}
+html.mobile .cvtab .crest{width:30px;height:30px;font-size:13px}
+html.mobile .cvtab b{font-size:18px}
+html.mobile .cvtab small{font-size:11px}
+html.mobile .cvsum{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+html.mobile .cvsum div{padding:9px 10px}
+html.mobile .cvsum .lbl{font-size:9px;letter-spacing:1px}
+html.mobile .cvsum b{font-size:22px}
+html.mobile .cvgrid{grid-template-columns:1fr}
+html.mobile .slothd h3{font-size:19px}
+@media (max-width:1100px){html:not(.mobile) .cvgrid{grid-template-columns:1fr}html:not(.mobile) .cvsum{grid-template-columns:repeat(3,minmax(0,1fr))}}
+html.mobile .slothd h3{flex:1 0 100%}
+html.mobile .cvtab b{font-size:17px;white-space:normal;line-height:1.05}
+html.mobile .cvsum{grid-template-columns:repeat(6,minmax(0,1fr))}
+html.mobile .cvsum div:nth-child(-n+3){grid-column:span 2}
+html.mobile .cvsum div:nth-child(n+4){grid-column:span 3}
+html.mobile .cvh span{font-size:12px}
 </style>
 </head>
 <body>
@@ -682,6 +739,7 @@ html.mobile .card .big3 b{font-size:min(18px,9.5cqw)!important}
     <button data-v="auction" class="on"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 13-7.5 7.5a2.1 2.1 0 0 1-3-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg></span>Auction</button>
     <button data-v="cards"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="13" height="17" rx="2"/><path d="M19 7v13a1 1 0 0 1-1 1"/></svg></span>Cards</button>
     <button data-v="teams"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></span>Teams</button>
+    <button data-v="captain"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/><path d="m9 4 3-2 3 2"/></svg></span>Captain's View</button>
     <button data-v="players"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span>Players</button>
     <button data-v="rules"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>Rules</button>
     <button data-v="setup"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>Settings</button>
@@ -692,6 +750,7 @@ html.mobile .card .big3 b{font-size:min(18px,9.5cqw)!important}
   <section class="view on" id="v-auction"></section>
   <section class="view" id="v-cards"></section>
   <section class="view" id="v-teams"></section>
+  <section class="view" id="v-captain"></section>
   <section class="view" id="v-players"></section>
   <section class="view" id="v-rules"></section>
   <section class="view" id="v-setup"></section>
@@ -1126,6 +1185,25 @@ function renderPlist(){const el=$('#plist');if(!el)return;const sts=['all','pend
   el.innerHTML=`<div class="stbar">${sts.filter(s=>s==='all'||c(s)).map(s=>`<button class="f ${plF===s?'on':''}" onclick="plF='${s}';renderPlist()">${s==='all'?'All':s==='pending'?'To go':s[0].toUpperCase()+s.slice(1)} (${c(s)})</button>`).join('')}</div>
    ${groups.length?groups.map(g=>`<div class="pgrp">${head(g)}<table class="tbl"><tr><th>#</th><th></th><th>PLAYER</th><th>STATUS</th><th class="hide-m">TEAM</th><th style="text-align:right">PRICE</th></tr>${g.l.map(row).join('')}</table></div>`).join(''):'<div class="empty">No players match.</div>'}`}
 
+// ================= RENDER: CAPTAIN'S VIEW =================
+let capTeam=0;
+function keyStat(p){const ru=fnum(p.ru),w=p.w==null?'—':p.w;return p.r==='Bowler'?`${w} wkts`:p.r==='All-rounder'?`${ru} r · ${w} w`:`${ru} runs`}
+function renderCaptain(){const el=$('#v-captain');if(!el)return;const t=capTeam,T=S.teams[t],rs=roster(t),toFill=Math.max(0,SQUAD-rs.length);
+  const RN={'Batter':'Batters','Wicket-keeper':'Wicket-keepers','All-rounder':'All-rounders','Bowler':'Bowlers'};
+  const live=S.phase==='live'?curP():null;
+  const tabs=`<div class="cvtabs" role="tablist">${S.teams.map((X,i)=>`<button class="cvtab ${i===t?'on':''}" role="tab" aria-selected="${i===t}" style="--c:${X.color}" onclick="capTeam=${i};renderCaptain()"><span class="crest" style="--c:${X.color}">${esc(initials(X.name))}</span><b>${esc(X.name)}</b><small>${roster(i).length}/${SQUAD}</small></button>`).join('')}</div>`;
+  const sum=`<div class="cvsum"><div><span class="lbl">Squad</span><b>${rs.length} / ${SQUAD}</b></div><div><span class="lbl">Slots to fill</span><b class="hl">${toFill}</b></div><div><span class="lbl">Purse left</span><b class="num">${fmt(left(t))}</b></div><div><span class="lbl">Max bid now</span><b class="num">${fmt(Math.max(0,maxBid(t)))}</b></div><div><span class="lbl">Spent</span><b class="num">${fmt(spent(t))}</b></div></div>`;
+  const slotsHTML=AUCTION_POOLS.map(pool=>{const L=LIMITS[pool],pc=count(t,pool),[pmn,pmx]=L.total;
+    const roles=ROLES.filter(r=>L[r][1]>0).map(r=>{const have=count(t,pool,r),[mn,mx]=L[r],need=Math.max(0,mn-have),room=Math.max(0,mx-have);
+      const st=room<=0?'<span class="need full">FULL</span>':need>0?`<span class="need must">NEED ${need}${room>need?` · UP TO ${room}`:''}</span>`:`<span class="need opt">OPTIONAL · UP TO ${room}</span>`;
+      const av=rankSort(S.players.filter(p=>p.pool===pool&&p.r===r&&(p.status==='pending'||p.status==='unsold')&&!p.captain));
+      const list=room<=0?'':av.length?av.map(p=>{const why=eligibility(t,p),isLive=live&&live.id===p.id;return`<button class="${why?'no':''} ${isLive?'live':''}" title="${why?esc(T.name+' '+why):'Tap for full stats'}" onclick="showPlayer(${p.id})">${ph(p,'av',12)}</div><span><b>${esc(p.n)}${isLive?'<em>LIVE</em>':p.status==='unsold'?' <span style="color:var(--bad);font-size:10px;font-weight:800">UNSOLD</span>':''}</b><small>${keyStat(p)}</small></span></button>`}).join(''):'<div class="none">No players left in this set.</div>';
+      return`<div class="slot" style="--rc:${RC[r]}"><div class="slothd"><h3>${RN[r]}</h3><span class="have">Have <b>${have}</b> · limit ${mn===mx?mx:mn+'–'+mx}</span>${st}</div>${room>0?`<div class="lbl" style="margin-top:10px;font-size:10px">Available · ${av.length}</div><div class="avl" style="margin-top:6px">${list}</div>`:''}</div>`}).join('');
+    return`<div class="cvpool"><div class="lbl">${pool} · ${pc} of ${pmn}–${pmx}</div>${roles}</div>`}).join('');
+  const sq=AUCTION_POOLS.concat(rs.some(p=>p.pool===C)?[C]:[]).map(pool=>{const g=rankSort(rs.filter(p=>slotOf(p).pool===pool));if(!g.length)return'';
+    return`<h4>${pool} · ${g.length}</h4>${g.map(p=>`<div class="rr clk" onclick="showPlayer(${p.id})"><span class="dot" style="background:${RC[slotOf(p).r]}"></span><span class="nm">${p.captain?'<b class="capb">C</b>':''}${esc(p.n)} <span style="color:var(--muted);font-size:12px">· ${RS[slotOf(p).r]}</span></span><span class="pr">${fmt(p.price)}</span></div>`).join('')}`}).join('')||'<div class="empty">No players yet.</div>';
+  el.innerHTML=`${tabs}${sum}<div class="cvgrid"><div><div class="cvh"><h2>Slots to fill</h2><span>Players still to be auctioned, best first. Faded = ${esc(T.name)} can't take him now.</span></div>${slotsHTML}</div><div><div class="cvh"><h2>Current squad</h2><span>${rs.length} player${rs.length===1?'':'s'} · ${fmt(spent(t))} spent</span></div><div class="cvsq">${sq}</div></div></div>`}
+
 // ================= RENDER: RULES =================
 function renderRules(){const n=(pool,r)=>S.players.filter(p=>p.pool===pool&&p.r===r&&p.status!=='withdrawn').length;
   const tbl=pool=>`<table><tr><th>Role</th><th>Min</th><th>Max</th><th>In squad</th></tr>${ROLES.map(r=>`<tr><td>${r}</td><td>${LIMITS[pool][r][0]}</td><td>${LIMITS[pool][r][1]}</td><td>${n(pool,r)}</td></tr>`).join('')}<tr><th>Total</th><th>${LIMITS[pool].total[0]}</th><th>${LIMITS[pool].total[1]}</th><th>${ROLES.reduce((a,r)=>a+n(pool,r),0)}</th></tr></table>`;
@@ -1247,7 +1325,7 @@ function csv(){const rows=[['Sale','Team','Player','Pool','Role','Price']];S.pla
 const I_PHONE=IC('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>'),I_DESK=IC('<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>');
 function vbtnLabel(){const b=$('#vbtn');if(!b)return;const m=isMobile();b.innerHTML=(m?I_DESK:I_PHONE)+`<span>${m?'Desktop view':'Phone view'}</span>`;b.setAttribute('aria-label',m?'Switch to desktop view':'Switch to phone view');b.title=b.getAttribute('aria-label')}
 function toggleView(){const m=!isMobile();document.documentElement.classList.toggle('mobile',m);try{localStorage.setItem('cspl_view',m?'mobile':'desktop')}catch(e){}render();window.scrollTo(0,0)}
-function render(){vbtnLabel();updDock();renderAuction();renderCards();renderTeams();renderPlayers();renderRules();renderSetup();renderTop()}
+function render(){vbtnLabel();updDock();renderAuction();renderCards();renderTeams();renderPlayers();renderCaptain();renderRules();renderSetup();renderTop()}
 let curView='auction';
 function updDock(){const d=isMobile()&&S.phase==='live'&&curView==='auction';document.body.classList.toggle('docked',d);if(!d)document.body.classList.remove('tabs-open')}
 document.addEventListener('click',e=>{if(document.body.classList.contains('tabs-open')&&!e.target.closest('#tabs')&&!e.target.closest('#tabbtn'))document.body.classList.remove('tabs-open')});
