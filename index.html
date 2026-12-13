@@ -579,6 +579,76 @@ html.mobile .sinfo{gap:6px}
 html.mobile .sinfo span{font-size:11.5px;padding:5px 10px 5px 8px}
 html.mobile .sinfo svg{width:14px;height:14px}
 html.mobile .ssub{display:none}
+/* compact auction-progress strip on phones */
+html.mobile .strip{flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none;margin-bottom:-2px}
+html.mobile .strip::-webkit-scrollbar{display:none}
+html.mobile .pill{flex:none;padding:4px 9px;font-size:10.5px;letter-spacing:.8px;white-space:nowrap}
+html.mobile .pill.live{gap:6px}
+html.mobile .pill.live::before{width:6px;height:6px}
+/* ===== phone, player on the block: hide tab bar, full stats + photo on one screen ===== */
+.tabbtn{display:none}
+html.mobile body.docked .tabbtn{display:flex;align-items:center;justify-content:center;margin-left:auto;width:44px;height:44px;border-radius:10px;background:var(--s1);border:1px solid var(--line2);color:#C9CDD6;flex:none}
+html.mobile body.docked.tabs-open .tabbtn{color:#0C0D10;background:var(--gold);border-color:var(--gold)}
+html.mobile .tabs{transition:transform .22s ease}
+html.mobile body.docked .tabs{transform:translate(-50%,110%)}
+html.mobile body.docked.tabs-open .tabs{transform:translate(-50%,0)}
+html.mobile body.docked{padding-bottom:236px}
+html.mobile body.docked .dock{bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom));transition:bottom .22s ease}
+html.mobile body.docked.tabs-open .dock{bottom:calc(66px + env(safe-area-inset-bottom));padding-bottom:10px}
+html.mobile body.docked .drow .amt{font-size:40px}
+html.mobile body.docked .dock .timer b{font-size:28px}
+html.mobile body.docked .dock .mbid button{height:54px}
+html.mobile body.docked .dock .mbid button b{font-size:24px}
+html.mobile body.docked .dctl .cb{height:42px}
+html.mobile body.docked main{padding-top:10px}
+html.mobile body.docked .stage{gap:10px}
+/* compact player card: photo left, name right, all stats below */
+html.mobile body.docked .hero .in{grid-template-columns:136px minmax(0,1fr);column-gap:12px;row-gap:5px;padding:12px;align-items:start}
+html.mobile body.docked .hero .info{display:contents}
+html.mobile body.docked .hero .ph{grid-column:1;grid-row:1/6;min-height:0;height:170px;border-radius:12px;background-position:center 25%}
+html.mobile body.docked .hero .info>*{grid-column:2;min-width:0}
+html.mobile body.docked .hero .eyebrow{font-size:10px;letter-spacing:1.2px}
+html.mobile body.docked .pname{font-size:40px;line-height:.9}
+html.mobile body.docked .hero .style{font-size:12px;margin-top:0}
+html.mobile body.docked .hero .tags{gap:4px}
+html.mobile body.docked .hero .tag{font-size:10.5px;padding:3px 8px}
+html.mobile body.docked .hero .rolechip{left:6px;top:6px;font-size:9px;padding:3px 7px;letter-spacing:.8px}
+html.mobile body.docked .hero .poolchip{left:6px;right:auto;top:auto;bottom:6px;font-size:9px;padding:3px 7px;letter-spacing:.8px}
+html.mobile body.docked .hero .big3,html.mobile body.docked .hero .sm7,html.mobile body.docked .hero .base{grid-column:1/-1}
+html.mobile body.docked .hero .big3{margin-top:6px}
+html.mobile body.docked .hero .big3 div{padding:8px 0 8px 12px}
+html.mobile body.docked .hero .big3 div:first-child{padding-left:0}
+html.mobile body.docked .hero .big3 b{font-size:30px}
+html.mobile body.docked .hero .big3 small{font-size:10px;margin-top:2px}
+html.mobile body.docked .hero .sm7{gap:5px}
+html.mobile body.docked .hero .sm7 div{padding:6px 2px}
+html.mobile body.docked .hero .sm7 b{font-size:17px}
+html.mobile body.docked .hero .sm7 small{font-size:9px}
+html.mobile body.docked .hero .base{font-size:12.5px}
+html.mobile body.docked .strip{margin-bottom:0}
+html.mobile body.docked .hero .ph.ini{font-size:64px!important}
+.pname{overflow-wrap:normal;word-break:normal}
+.pname.long{font-size:64px}
+html.mobile .pname.long{font-size:40px}
+html.mobile body.docked .pname.long{font-size:31px}
+/* ===== phones: menu button in the header opens the sections as a dropdown (no bottom tab bar) ===== */
+html.mobile body{padding-bottom:16px}
+html.mobile body.docked{padding-bottom:236px}
+html.mobile .tabbtn,html.mobile body.docked .tabbtn{display:flex;align-items:center;justify-content:center;margin-left:auto;width:44px;height:44px;border-radius:10px;background:var(--s1);border:1px solid var(--line2);color:#C9CDD6;flex:none}
+html.mobile body.tabs-open .tabbtn{color:#0C0D10;background:var(--gold);border-color:var(--gold)}
+html.mobile .tabs,html.mobile body.docked .tabs,html.mobile body.docked.tabs-open .tabs{position:absolute;top:calc(100% + 6px);right:12px;left:auto;bottom:auto;transform:none;width:230px;max-width:calc(100% - 24px);display:none;flex-direction:column;gap:2px;padding:6px;background:#15171C;border:1px solid var(--line2);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.55);z-index:60;transition:none}
+html.mobile body.tabs-open .tabs{display:flex}
+html.mobile .tabs button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;padding:0 12px;min-height:48px;font-size:15px;border-radius:10px;border-bottom:0;color:#C9CDD6}
+html.mobile .tabs button.on{color:var(--gold);background:rgba(217,248,74,.08)}
+html.mobile .tabs .ic{display:block;height:22px}
+html.mobile body.docked .dock,html.mobile body.docked.tabs-open .dock{bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+html.mobile .toast{bottom:24px}
+html.mobile body.docked .toast{bottom:250px}
+html.mobile body:has(.start){padding-bottom:12px}
+html.mobile .start{min-height:calc(100vh - 93px);min-height:calc(100dvh - 93px)}
+html.mobile .tabs,html.mobile body.docked .tabs,html.mobile body.docked.tabs-open .tabs{align-items:stretch}
+/* phones: while a player is on the block the menu stays out of the way (comes back after Sold/Unsold) */
+html.mobile body.docked .tabbtn,html.mobile body.docked .tabs{display:none!important}
 </style>
 </head>
 <body>
@@ -593,6 +663,7 @@ html.mobile .ssub{display:none}
     <button data-v="rules"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>Rules</button>
     <button data-v="setup"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>Settings</button>
   </nav>
+  <button class="tabbtn" id="tabbtn" aria-label="Show tabs" onclick="toggleTabs()"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
 <main>
   <section class="view on" id="v-auction"></section>
@@ -896,7 +967,7 @@ function showPlayer(id){const p=P(id);if(!p)return;const sold=p.status==='sold'&
   let el=$('#pmodal');if(!el){el=document.createElement('div');el.id='pmodal';el.className='pmodal';el.onclick=ev=>{if(ev.target===el||ev.target.classList.contains('pbox'))closePlayer()};document.body.appendChild(el)}
   el.innerHTML=`<div class="pbox" role="dialog" aria-modal="true" aria-label="${esc(p.n)}"><button class="pclose" aria-label="Close" onclick="closePlayer()">${IC('<path d="M18 6 6 18M6 6l12 12"/>')}</button>
    <div class="hero"><div class="in">${ph(p,'ph',120)}<span class="rolechip" style="--rc:${RC[p.r]}">${p.r.toUpperCase()}</span><span class="poolchip">${p.pool.toUpperCase()}</span></div>
-   <div class="info"><div class="pstat ${live?'live':''}" style="${sold?'--c:'+T.color:''}">${sold?'<i></i>':''}${st}</div><div class="pname">${esc(p.n)}</div><div class="style">${esc(p.s||'')}</div>${tagsBlock(p)}${statsBlock(p)}<div class="base">Base price <b>${fmt(p.base)}</b>${sold&&!p.captain?` · Bought for <b>${fmt(p.price)}</b>`:''}</div></div></div></div></div>`;
+   <div class="info"><div class="pstat ${live?'live':''}" style="${sold?'--c:'+T.color:''}">${sold?'<i></i>':''}${st}</div><div class="pname ${p.n.length>10?'long':''}">${esc(p.n).replace(/\//g,'/<wbr>')}</div><div class="style">${esc(p.s||'')}</div>${tagsBlock(p)}${statsBlock(p)}<div class="base">Base price <b>${fmt(p.base)}</b>${sold&&!p.captain?` · Bought for <b>${fmt(p.price)}</b>`:''}</div></div></div></div></div>`;
   el.classList.add('on')}
 function closePlayer(){const el=$('#pmodal');if(el)el.classList.remove('on')}
 const ARW=20;
@@ -909,7 +980,7 @@ function tagsBlock(p){return`<div class="tags">${p.note?`<span class="tag tn">${
 function heroCard(p,extraCls,overlay){const u=photoOf(p);
   return`<div class="hero ${extraCls||''}">${u?`<div class="bgph" style="background-image:url('${u}')"></div>`:''}<div class="in">
    ${ph(p,'ph',120)}<span class="rolechip" style="--rc:${RC[p.r]}">${p.r.toUpperCase()}</span><span class="poolchip">${p.pool.toUpperCase()}</span></div>
-   <div class="info"><div class="eyebrow">LOT ${S.lot} · ${S.unsoldRound?'UNSOLD ROUND':'SALE '+(S.saleNo+(S.phase==='live'?1:0))+' OF '+SQUAD*2}</div><div class="pname">${esc(p.n)}</div><div class="style">${esc(p.s||'')}</div>${tagsBlock(p)}${statsBlock(p)}<div class="base">Base price <b>${fmt(p.base)}</b></div></div></div>${overlay||''}</div>`}
+   <div class="info"><div class="eyebrow">LOT ${S.lot} · ${S.unsoldRound?'UNSOLD ROUND':'SALE '+(S.saleNo+(S.phase==='live'?1:0))+' OF '+SQUAD*2}</div><div class="pname ${p.n.length>10?'long':''}">${esc(p.n).replace(/\//g,'/<wbr>')}</div><div class="style">${esc(p.s||'')}</div>${tagsBlock(p)}${statsBlock(p)}<div class="base">Base price <b>${fmt(p.base)}</b></div></div></div>${overlay||''}</div>`}
 function stripHTML(){const unsold=unsoldList().length;return`<div class="strip">${S.phase==='live'?`<span class="pill live">LIVE · LOT ${S.lot}</span>`:''}<span class="pill">SALE <b>${S.saleNo}</b> / ${auctionTotal()}</span><span class="pill">FRESH LEFT <b>${fresh().length}</b></span>${unsold?`<span class="pill">UNSOLD <b>${unsold}</b></span>`:''}</div>`}
 function renderAuction(){
   const v=$('#v-auction');
@@ -919,7 +990,7 @@ function renderAuction(){
     const tm=t=>{const T=S.teams[t];return`<div class="steam ${t?'r':''}" style="--c:${T.color}"><div class="crest" style="--c:${T.color}">${esc(initials(T.name))}</div><div><div class="stn">${esc(T.name)}</div><div class="sub">Purse ${fmt(S.settings.purse)} · ${SQUAD} players</div></div></div>`};
     const fact=(l,b,e)=>`<div class="fact"><span class="lbl">${l}</span><b class="num">${b}</b><em>${e}</em></div>`;
     v.innerHTML=`<div class="start">
-     <div class="shero"><span class="lbl">Player auction</span><h1 class="stitle">${esc(S.settings.title)}</h1><div class="sdate">${IC('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>')}Season starts Jan 30, 2027</div><div class="sinfo"><span>${I_GAVEL}Auction date: <b>${esc(S.settings.adate||'To be announced soon')}</b></span><span>${IC('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}Venue: <b>${esc(S.settings.venue||'To be announced soon')}</b></span></div><p class="ssub">${ap.length} players under the hammer · 2 teams · drawn at random</p>
+     <div class="shero"><span class="lbl">Player auction</span><h1 class="stitle">${esc(S.settings.title)}</h1><div class="sinfo"><span>${I_GAVEL}Auction date: <b>${esc(S.settings.adate||'To be announced soon')}</b></span><span>${IC('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}Venue: <b>${esc(S.settings.venue||'To be announced soon')}</b></span></div><p class="ssub">${ap.length} players under the hammer · 2 teams · drawn at random</p>
       <div class="faces" style="--dur:${Math.max(20,faces.length*1.6)}s"><div class="ftrack">${faces.map(face).join('')}${faces.map(face).join('')}</div></div></div>
      <div class="vs">${tm(0)}<div class="vsx">VS</div>${tm(1)}</div>
      <div class="facts">${fact('Players',ap.length,isMobile()?`A ${nA} · B ${nB}`:`Pool A ${nA} · Pool B ${nB}`)}${fact('Squad size',SQUAD,`A ${LIMITS[A].total.join('–')} · B ${LIMITS[B].total.join('–')}`)}${fact('Purse',fmt(S.settings.purse),'per team')}${fact('Base price',fmt(S.settings.base),'every player')}${fact('Timer',(S.settings.mins||5)+' min','per player')}${fact('Bid steps',steps[0]||'—',steps.length>1?'then '+steps.slice(1).join(' · '):'per bid')}</div>
@@ -968,7 +1039,7 @@ function renderAuction(){
   }
   const mid=`<div class="stage">${stripHTML()}${stage}</div>`;
   v.innerHTML=isMobile()?`<div class="arena${S.phase==='captains'?' capph':''}">${mid}<div class="dugs">${dugout(0)}${dugout(1)}</div></div>`:`<div class="arena">${dugout(0)}${mid}${dugout(1)}</div>`;
-  document.body.classList.toggle('docked',isMobile()&&S.phase==='live');
+  updDock();
   tick();
   const j=$('#jump');if(j)j.onkeydown=e=>{if(e.key!=='Enter')return;const a=parseAmt(j.value);if(isNaN(a))return;const b=curBid();const def=b?2-b.team:1;
     modal('Jump bid '+fmt(a),'<p>Which team is bidding?</p>',[0,1].map(t=>({label:S.teams[t].name,cls:t+1===def?'y':'',fn:()=>placeBid(t,a)})));j.value=''};
@@ -1145,8 +1216,12 @@ function csv(){const rows=[['Sale','Team','Player','Pool','Role','Price']];S.pla
 const I_PHONE=IC('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>'),I_DESK=IC('<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>');
 function vbtnLabel(){const b=$('#vbtn');if(!b)return;const m=isMobile();b.innerHTML=(m?I_DESK:I_PHONE)+`<span>${m?'Desktop view':'Phone view'}</span>`;b.setAttribute('aria-label',m?'Switch to desktop view':'Switch to phone view');b.title=b.getAttribute('aria-label')}
 function toggleView(){const m=!isMobile();document.documentElement.classList.toggle('mobile',m);try{localStorage.setItem('cspl_view',m?'mobile':'desktop')}catch(e){}render();window.scrollTo(0,0)}
-function render(){vbtnLabel();document.body.classList.toggle('docked',isMobile()&&S.phase==='live');renderAuction();renderCards();renderTeams();renderPlayers();renderRules();renderSetup();renderTop()}
-function go(v){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));window.scrollTo(0,0)}
+function render(){vbtnLabel();updDock();renderAuction();renderCards();renderTeams();renderPlayers();renderRules();renderSetup();renderTop()}
+let curView='auction';
+function updDock(){const d=isMobile()&&S.phase==='live'&&curView==='auction';document.body.classList.toggle('docked',d);if(!d)document.body.classList.remove('tabs-open')}
+document.addEventListener('click',e=>{if(document.body.classList.contains('tabs-open')&&!e.target.closest('#tabs')&&!e.target.closest('#tabbtn'))document.body.classList.remove('tabs-open')});
+function toggleTabs(){const o=document.body.classList.toggle('tabs-open');const b=$('#tabbtn');if(b)b.setAttribute('aria-label',o?'Hide tabs':'Show tabs')}
+function go(v){curView=v;document.body.classList.remove('tabs-open');setTimeout(updDock,0);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));window.scrollTo(0,0)}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
   if($('#pmodal')&&$('#pmodal').classList.contains('on')){if(e.key==='Escape'||e.key==='Enter')closePlayer();return}
