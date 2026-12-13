@@ -649,6 +649,12 @@ html.mobile .start{min-height:calc(100vh - 93px);min-height:calc(100dvh - 93px)}
 html.mobile .tabs,html.mobile body.docked .tabs,html.mobile body.docked.tabs-open .tabs{align-items:stretch}
 /* phones: while a player is on the block the menu stays out of the way (comes back after Sold/Unsold) */
 html.mobile body.docked .tabbtn,html.mobile body.docked .tabs{display:none!important}
+/* leading team's bid button: shows its current bid, not clickable */
+.bidbtn.leading:disabled{background:color-mix(in srgb,var(--c) 22%,var(--s1));border:2px solid var(--c);color:#fff;cursor:default}
+.bidbtn.leading small{opacity:1;color:#E3E6EC}
+html.mobile .mbid button.lead:disabled{background:color-mix(in srgb,var(--c) 22%,var(--s1));color:#fff;box-shadow:inset 0 0 0 2px var(--c);cursor:default}
+html.mobile .mbid button.lead span{color:#E3E6EC}
+html.mobile .mbid{grid-template-columns:repeat(2,minmax(0,1fr))}
 </style>
 </head>
 <body>
@@ -858,7 +864,7 @@ function eligPopup(){const p=curP();if(!p)return;const msgs=[];
 function incStep(a){let st=S.settings.inc.split(',').map(x=>x.split(':')).map(([f,s])=>[parseAmt(f),parseAmt(s)]).filter(x=>!isNaN(x[0])&&!isNaN(x[1])).sort((x,y)=>x[0]-y[0]);let step=st.length?st[0][1]:25000;for(const[f,s]of st)if(a>=f)step=s;return step}
 const curBid=()=>S.bids.length?S.bids[S.bids.length-1]:null;
 function nextBid(){const b=curBid(),p=curP();return b?b.amt+incStep(b.amt):(p?p.base:S.settings.base)}
-function placeBid(t,amt){const p=curP();if(!p||S.phase!=='live')return;if(elig(t))return;
+function placeBid(t,amt){const p=curP();if(!p||S.phase!=='live')return;if(elig(t))return;{const cb=curBid();if(cb&&cb.team===t){toast(S.teams[t].name+' already has the highest bid ('+fmt(cb.amt)+')');return}}
   const b=curBid();amt=amt||nextBid();if(b&&amt<=b.amt)return;if(amt<p.base)amt=p.base;
   if(amt>maxBid(t)){modal('Bid too high',`<p>${esc(S.teams[t].name)} can bid at most <b>${fmt(maxBid(t))}</b> — it must keep ${fmt(S.settings.base)} for each of its ${Math.max(0,slots(t)-1)} other empty slot${slots(t)===2?'':'s'}.</p>`);return}
   S.bids.push({team:t,amt});sfx('bid');save();renderAuction()}
@@ -955,8 +961,8 @@ function dugout(t){const T=S.teams[t],rs=roster(t),live=S.phase==='live',why=liv
   <div class="comp">${compRow(t,A)}${compRow(t,B)}</div>
   <div class="roster">${rs.length?rs.map((p,i)=>`<div class="rr clk" onclick="showPlayer(${p.id})"><span class="no">${i+1}</span><span class="dot" style="background:${RC[slotOf(p).r]}"></span><span class="nm">${p.captain?'<b class="capb">C</b>':''}${esc(p.n)}${p.pool===C?' <span style="color:#CDBDFF;font-size:10px">C</span>':''}</span><span class="pr">${fmt(p.price)}</span></div>`).join(''):'<div class="empty">No players yet</div>'}</div>
   <div class="inel">Not eligible: ${esc(why||'')}</div>
-  <button class="bidbtn" ${(!live||why||nextBid()>maxBid(t))?'disabled':''} onclick="placeBid(${t})">${live?(why?'NOT ELIGIBLE':nextBid()>maxBid(t)?'MAX '+fmt(Math.max(0,maxBid(t))):'BID '+fmt(nextBid())):'CLOSED'}<small>${live&&!why?'press '+(t?'L':'A'):'opens with the next lot'}</small></button></div>`}
-function mobileBids(){if(!isMobile())return'';const b=curBid();return`<div class="mbid">${[0,1].map(t=>{const T=S.teams[t],why=elig(t);return`<button style="--c:${T.color}" class="${b&&b.team===t?'lead':''}" ${why||nextBid()>maxBid(t)?'disabled':''} onclick="placeBid(${t})"><span>${esc(T.name)}</span><b class="num">${why?'NOT ELIGIBLE':nextBid()>maxBid(t)?'MAX '+fmt(Math.max(0,maxBid(t))):'BID '+fmt(nextBid())}</b></button>`}).join('')}</div>`}
+  <button class="bidbtn ${lead?'leading':''}" ${(!live||why||lead||nextBid()>maxBid(t))?'disabled':''} onclick="placeBid(${t})">${live?(why?'NOT ELIGIBLE':lead?'HIGHEST '+fmt(b.amt):nextBid()>maxBid(t)?'MAX '+fmt(Math.max(0,maxBid(t))):'BID '+fmt(nextBid())):'CLOSED'}<small>${!live?'opens with the next lot':why?'':lead?'highest bid · waiting for '+esc(S.teams[1-t].name):'press '+(t?'L':'A')}</small></button></div>`}
+function mobileBids(){if(!isMobile())return'';const b=curBid();return`<div class="mbid">${[0,1].map(t=>{const T=S.teams[t],why=elig(t);return`<button style="--c:${T.color}" class="${b&&b.team===t?'lead':''}" ${why||(b&&b.team===t)||nextBid()>maxBid(t)?'disabled':''} onclick="placeBid(${t})"><span>${b&&b.team===t?'Highest bid':esc(T.name)}</span><b class="num">${why?'NOT ELIGIBLE':b&&b.team===t?fmt(b.amt):nextBid()>maxBid(t)?'MAX '+fmt(Math.max(0,maxBid(t))):'BID '+fmt(nextBid())}</b></button>`}).join('')}</div>`}
 function resultCard(p,R){const sold=R.type==='sold',T=sold?S.teams[R.team]:null;
   return`<div class="res ${sold?'':'uns'}" style="--c:${sold?T.color:'#2A2E38'}">${ph(p,'ph',110)}<span class="rolechip" style="--rc:${RC[p.r]}">${p.r.toUpperCase()} · ${p.pool.toUpperCase()}</span></div>
   <div class="rin"><div class="eyebrow">Hammer down · Lot ${S.lot}</div><div class="big">${sold?'SOLD':'UNSOLD'}</div><div class="rn">${esc(p.n)}</div>
@@ -1042,7 +1048,7 @@ function renderAuction(){
   updDock();
   tick();
   const j=$('#jump');if(j)j.onkeydown=e=>{if(e.key!=='Enter')return;const a=parseAmt(j.value);if(isNaN(a))return;const b=curBid();const def=b?2-b.team:1;
-    modal('Jump bid '+fmt(a),'<p>Which team is bidding?</p>',[0,1].map(t=>({label:S.teams[t].name,cls:t+1===def?'y':'',fn:()=>placeBid(t,a)})));j.value=''};
+    const tms=[0,1].filter(t=>!(b&&b.team===t)&&!elig(t));if(!tms.length){toast('No team can make that bid');j.value='';return}modal('Jump bid '+fmt(a),tms.length===1?`<p>Bid for <b>${esc(S.teams[tms[0]].name)}</b>?</p>`:'<p>Which team is bidding?</p>',[{label:'Cancel'},...tms.map(t=>({label:S.teams[t].name,cls:'y',fn:()=>placeBid(t,a)}))]);j.value=''};
   renderTop();
 }
 function capList(t,list){return list.map(p=>`<button class="pk" onclick="capSelect(${t},${p.id})" style="${S.capPick[t]===p.id?'border-color:var(--gold)':''}">${ph(p,'av',15)}</div><div><b>${esc(p.n)}</b><br><small style="color:var(--muted)">${RI[p.r]} ${p.r} · ${p.pool}</small></div></button>`).join('')||'<div class="empty">No match</div>'}
