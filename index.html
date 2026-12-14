@@ -729,6 +729,10 @@ html.mobile .cvsum{grid-template-columns:repeat(6,minmax(0,1fr))}
 html.mobile .cvsum div:nth-child(-n+3){grid-column:span 2}
 html.mobile .cvsum div:nth-child(n+4){grid-column:span 3}
 html.mobile .cvh span{font-size:12px}
+.drawnames{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.6;max-width:640px;text-align:center}
+.drawnames b{color:var(--text);font-weight:600}
+.chipc{flex:1 1 auto;padding:6px 4px;text-overflow:clip}
+.comp .row{gap:4px}.chipc{font-size:10px;padding:5px 3px;letter-spacing:-.1px}html.mobile .chipc{font-size:10px}
 </style>
 </head>
 <body>
@@ -778,12 +782,12 @@ const DEFAULT_PLAYERS=[
  ['Vasist','Wicket-keeper',A,ROB,['Classicist'],172,2300,3,['72','17.69','88.97',280,24,'1/6','8.64']],
  ['Karthik','All-rounder',A,'LHB · Right-arm Leg Break',['Hard Hitter','Economist'],631,16153,350,['216','34.15','142.71',1973,451,'5/14','7.00']],
  ['Raghu','Wicket-keeper',A,RAM,['Classicist','Aspirant'],144,2147,29,['63*','26.84','97.50',224,4,'4/20','8.29']],
- ['Vamshi','All-rounder',A,RAF,['Accumulator','Wildcard'],153,1484,125,['80*','20.05','105.92',152,4,'4/30','8.22']],
+ ['Vamshi','Bowler',A,RAF,['Accumulator','Wildcard'],153,1484,125,['80*','20.05','105.92',152,4,'4/30','8.22']],
  ['Gowtham','All-rounder',A,ROB,['Accumulator','Wildcard'],158,2220,155,['78','21.76','115.63',256,35,'4/12','6.91']],
  ['Dharma Teja','All-rounder',A,RAM,['Accumulator','Economist'],223,3890,227,['152','23.58','107.07',433,53,'5/14','8.56']],
  ['Somnath','All-rounder',A,RAM,['Accumulator','Wildcard'],147,2192,93,['88*','20.88','116.41',210,53,'4/42','7.86']],
- ['Praveen','All-rounder',A,RAM,['Classicist','Aspirant'],89,1048,41,['68','19.77','97.31',130,7,'4/25','8.52']],
- ['Bharadwaj','All-rounder',A,RAM,['Classicist','Wildcard'],182,1080,193,['74','21.60','97.04',105,1,'4/17','7.87']],
+ ['Praveen','Batter',A,RAM,['Classicist','Aspirant'],89,1048,41,['68','19.77','97.31',130,7,'4/25','8.52']],
+ ['Bharadwaj','Bowler',A,RAM,['Classicist','Wildcard'],182,1080,193,['74','21.60','97.04',105,1,'4/17','7.87']],
  ['Sai Kiran','Batter',A,RAM,['Destroyer','Aspirant'],195,5272,20,['222','29.29','163.32',685,196,'3/22','10.44']],
  ['Madhu','Bowler',A,RLB,['Accumulator','Wildcard'],63,480,82,['69*','14.55','104.58',52,8,'4/16','7.34']],
  ['Krishna','Bowler',A,RAF,['Hard Hitter','Wildcard'],91,215,107,['29','7.41','83.66',16,2,'4/18','7.87']],
@@ -815,7 +819,7 @@ const RI={'Batter':'','Wicket-keeper':'','All-rounder':'','Bowler':''};
 const IC=d=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const I_GAVEL=IC('<path d="m14 13-7.5 7.5a2.1 2.1 0 0 1-3-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/>'),I_UNDO=IC('<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'),I_PAUSE=IC('<path d="M9 5v14M15 5v14"/>'),I_PLAY=IC('<path d="m7 4 13 8-13 8z"/>'),I_TROPHY=IC('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>'),I_ARROW=IC('<path d="M5 12h14M13 6l6 6-6 6"/>');
 const RS={'Batter':'BAT','Wicket-keeper':'WK','All-rounder':'AR','Bowler':'BOWL'};
-const LIMITS={[A]:{total:[10,12],'Batter':[4,5],'Wicket-keeper':[1,1],'All-rounder':[3,4],'Bowler':[2,2]},
+const LIMITS={[A]:{total:[10,12],'Batter':[4,6],'Wicket-keeper':[1,1],'All-rounder':[2,2],'Bowler':[3,3]},
               [B]:{total:[8,10],'Batter':[1,1],'Wicket-keeper':[0,0],'All-rounder':[2,4],'Bowler':[4,6]}};
 const SQUAD=20,DAYS=10,PER_DAY=4,AUCTION_POOLS=[A,B];
 
@@ -827,12 +831,13 @@ function freshPlayers(){return DEFAULT_PLAYERS.map((d,i)=>({id:i+1,pk:d[0],n:REN
 function defaults(){return{v:3,
   settings:{title:'CSPL Season 3',cur:'₹',purse:10000000,base:100000,mins:5,inc:'0:25k,5L:50k,20L:1L',reserve:true,sound:true,adate:'To be announced soon',venue:'To be announced soon'},
   teams:[{name:'CS VIKINGS',color:'#4b80ec'},{name:'Cool Finishers',color:'#e0485c'}],
-  players:freshPlayers(),mig_arB:true,mig_A2:true,started:false,phase:'idle',cur:null,bids:[],day:1,daySold:0,dayLots:0,lot:0,saleNo:0,
+  players:freshPlayers(),mig_arB:true,mig_A2:true,mig_A3:true,started:false,phase:'idle',cur:null,bids:[],day:1,daySold:0,dayLots:0,lot:0,saleNo:0,
   log:[],snaps:[],pre:null,result:null,timerEnd:null,pick:null,unsoldRound:false,changes:[]}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save in this browser — use Export backup')}}
 function migrate(o){if(!o||!Array.isArray(o.players)||o.mig_arB)return o;o.players.forEach(p=>{if((p.pk==='Khaleem (KF)'||p.pk==='Adi')&&p.pool===B&&p.r==='Batter'){p.r='All-rounder';if(p.slot&&p.slot.r==='Batter')p.slot.r='All-rounder'}});o.mig_arB=true;return o}
 function migrate2(o){if(!o||!Array.isArray(o.players)||o.mig_A2)return o;const mv={'Sai Kiran':['All-rounder','Batter'],'Karthik':['Wicket-keeper','All-rounder']};o.players.forEach(p=>{const m=mv[p.pk];if(m&&p.pool===A&&p.r===m[0]){p.r=m[1];if(p.slot&&p.slot.r===m[0])p.slot.r=m[1]}});o.mig_A2=true;return o}
-function load(){try{const j=localStorage.getItem(KEY);if(j){S=migrate2(migrate(JSON.parse(j)));S.settings.reserve=true;return}}catch(e){}S=defaults()}
+function migrate3(o){if(!o||!Array.isArray(o.players)||o.mig_A3)return o;const mv={'Praveen':['All-rounder','Batter'],'Bharadwaj':['All-rounder','Bowler'],'Vamshi':['All-rounder','Bowler']};o.players.forEach(p=>{const m=mv[p.pk];if(m&&p.pool===A&&p.r===m[0]){p.r=m[1];if(p.slot&&p.slot.r===m[0])p.slot.r=m[1]}});o.mig_A3=true;return o}
+function load(){try{const j=localStorage.getItem(KEY);if(j){S=migrate3(migrate2(migrate(JSON.parse(j))));S.settings.reserve=true;return}}catch(e){}S=defaults()}
 load();
 
 // ================= HELPERS =================
@@ -910,7 +915,16 @@ function startAuction(){
 function needUnsoldButton(){return S.phase!=='live'&&!fresh().length&&unsoldList().length&&!S.unsoldRound}
 const SETS=[[A,'Batter'],[A,'Wicket-keeper'],[A,'All-rounder'],[A,'Bowler'],[B,'Batter'],[B,'Wicket-keeper'],[B,'All-rounder'],[B,'Bowler']];
 const SETNAME={'Batter':'Batters','Wicket-keeper':'Wicket-keepers','All-rounder':'All-rounders','Bowler':'Bowlers'};
-function setOf(list){for(const[pl,r]of SETS){const g=list.filter(p=>p.pool===pl&&p.r===r);if(g.length)return{pool:pl,r,g,name:pl+' · '+SETNAME[r]}}return null}
+const DRAWS=[
+ {t:'Marquee',pks:['Vinay','Vijay','Karthik','Dharma Teja','Vyas','Raja','Adi']},
+ {t:'Tier 2',pks:['Sai Kiran','Sai Krishna','Gowtham','Bharadwaj','Anil','Raghu (KF)','Nikhil (KF)']},
+ {t:'Tier 3',pks:['Murali','Vasist','Raghu','Somnath','Krishna','Khaleem (KF)','Abhiram (KF)','Prasanna']},
+ {t:'Tier 4',pks:['Dr Ramesh','Vamshi','Madhu','Aditya E','Viswanth','Srikanth anna','Tarun Reddy','Prajith']},
+ {t:'Depth',pks:['Uday G','Shiva','Abhilash','Klaasen/Rishi (KF)','Chinna Sai','Swaroop','Manikanta','Shashank']}];
+const DRAWN=new Set(DRAWS.flatMap(d=>d.pks));
+function drawIdx(p){const i=DRAWS.findIndex(d=>d.pks.includes(p.pk));return i<0?DRAWS.length:i}
+function drawName(i){return i<DRAWS.length?`Draw ${i+1} · ${DRAWS[i].t}`:'Extra draw'}
+function setOf(list){for(let i=0;i<=DRAWS.length;i++){const g=list.filter(p=>drawIdx(p)===i);if(g.length)return{idx:i,g,name:drawName(i)}}return null}
 function drawList(){return fresh().length?fresh():(S.unsoldRound?unsoldList():[])}
 function nextSet(){return setOf(drawList())}
 function nextPlayer(){
@@ -1070,8 +1084,9 @@ function heroCard(p,extraCls,overlay){const u=photoOf(p);
   return`<div class="hero ${extraCls||''}">${u?`<div class="bgph" style="background-image:url('${u}')"></div>`:''}<div class="in">
    ${ph(p,'ph',120)}<span class="rolechip" style="--rc:${RC[p.r]}">${p.r.toUpperCase()}</span><span class="poolchip">${p.pool.toUpperCase()}</span></div>
    <div class="info"><div class="eyebrow">LOT ${S.lot} · ${S.unsoldRound?'UNSOLD ROUND':'SALE '+(S.saleNo+(S.phase==='live'?1:0))+' OF '+SQUAD*2}</div><div class="pname ${p.n.length>10?'long':''}">${esc(p.n).replace(/\//g,'/<wbr>')}</div><div class="style">${esc(p.s||'')}</div>${tagsBlock(p)}${statsBlock(p)}<div class="base">Base price <b>${fmt(p.base)}</b></div></div></div>${overlay||''}</div>`}
-function setListHTML(){const dl=drawList(),ns=setOf(dl);return`<div class="setlist">${SETS.filter(([pl,r])=>S.players.some(p=>p.pool===pl&&p.r===r&&p.status!=='withdrawn')).map(([pl,r])=>{const left=dl.filter(p=>p.pool===pl&&p.r===r).length,now=ns&&ns.pool===pl&&ns.r===r;return`<span class="${now?'now':left?'':'done'}">${pl.replace('Pool ','')} · ${SETNAME[r]}${left?' '+left:''}</span>`}).join('')}</div>`}
-function stripHTML(){const unsold=unsoldList().length;const cp=S.phase==='live'?curP():null,ns=cp?null:nextSet();const setTxt=cp?`${cp.pool} · ${SETNAME[cp.r]}`:ns?`NEXT SET · ${ns.name}`:'';return`<div class="strip">${S.phase==='live'?`<span class="pill live">LIVE · LOT ${S.lot}</span>`:''}${setTxt?`<span class="pill set">${setTxt.toUpperCase()}${ns?` <b>${ns.g.length}</b>`:''}</span>`:''}<span class="pill">SALE <b>${S.saleNo}</b> / ${auctionTotal()}</span><span class="pill">FRESH LEFT <b>${fresh().length}</b></span>${unsold?`<span class="pill">UNSOLD <b>${unsold}</b></span>`:''}</div>`}
+function setListHTML(){const dl=drawList(),ns=setOf(dl);const all=S.players.filter(p=>AUCTION_POOLS.includes(p.pool)&&p.status!=='withdrawn');const idxs=[...DRAWS.keys(),...(all.some(p=>drawIdx(p)===DRAWS.length)?[DRAWS.length]:[])];
+  return`<div class="setlist">${idxs.map(i=>{const left=dl.filter(p=>drawIdx(p)===i).length,now=ns&&ns.idx===i;return`<span class="${now?'now':left?'':'done'}">${i<DRAWS.length?'Draw '+(i+1)+' · '+DRAWS[i].t:'Extra'}${left?' · '+left:''}</span>`}).join('')}</div>${ns?`<div class="drawnames">Still in ${ns.name}: <b>${ns.g.map(p=>esc(p.n)+(p.pool===B?' (B)':'')).join(', ')}</b></div>`:''}`}
+function stripHTML(){const unsold=unsoldList().length;const cp=S.phase==='live'?curP():null,ns=cp?null:nextSet();const setTxt=cp?drawName(drawIdx(cp)):ns?`NEXT · ${ns.name}`:'';return`<div class="strip">${S.phase==='live'?`<span class="pill live">LIVE · LOT ${S.lot}</span>`:''}${setTxt?`<span class="pill set">${setTxt.toUpperCase()}${ns?` <b>${ns.g.length}</b>`:''}</span>`:''}<span class="pill">SALE <b>${S.saleNo}</b> / ${auctionTotal()}</span><span class="pill">FRESH LEFT <b>${fresh().length}</b></span>${unsold?`<span class="pill">UNSOLD <b>${unsold}</b></span>`:''}</div>`}
 function renderAuction(){
   const v=$('#v-auction');
   if(!S.started){const ap=S.players.filter(p=>AUCTION_POOLS.includes(p.pool)&&p.status!=='withdrawn'),nA=ap.filter(p=>p.pool===A).length,nB=ap.length-nA;
@@ -1080,7 +1095,7 @@ function renderAuction(){
     const tm=t=>{const T=S.teams[t];return`<div class="steam ${t?'r':''}" style="--c:${T.color}"><div class="crest" style="--c:${T.color}">${esc(initials(T.name))}</div><div><div class="stn">${esc(T.name)}</div><div class="sub">Purse ${fmt(S.settings.purse)} · ${SQUAD} players</div></div></div>`};
     const fact=(l,b,e)=>`<div class="fact"><span class="lbl">${l}</span><b class="num">${b}</b><em>${e}</em></div>`;
     v.innerHTML=`<div class="start">
-     <div class="shero"><span class="lbl">Player auction</span><h1 class="stitle">${esc(S.settings.title)}</h1><div class="sinfo"><span>${I_GAVEL}Auction date: <b>${esc(S.settings.adate||'To be announced soon')}</b></span><span>${IC('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}Venue: <b>${esc(S.settings.venue||'To be announced soon')}</b></span></div><p class="ssub">${ap.length} players under the hammer · 2 teams · drawn set by set</p>
+     <div class="shero"><span class="lbl">Player auction</span><h1 class="stitle">${esc(S.settings.title)}</h1><div class="sinfo"><span>${I_GAVEL}Auction date: <b>${esc(S.settings.adate||'To be announced soon')}</b></span><span>${IC('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}Venue: <b>${esc(S.settings.venue||'To be announced soon')}</b></span></div><p class="ssub">${ap.length} players under the hammer · 2 teams · 5 draws</p>
       <div class="faces" style="--dur:${Math.max(20,faces.length*1.6)}s"><div class="ftrack">${faces.map(face).join('')}${faces.map(face).join('')}</div></div></div>
      <div class="vs">${tm(0)}<div class="vsx">VS</div>${tm(1)}</div>
      <div class="facts">${fact('Players',ap.length,isMobile()?`A ${nA} · B ${nB}`:`Pool A ${nA} · Pool B ${nB}`)}${fact('Squad size',SQUAD,`A ${LIMITS[A].total.join('–')} · B ${LIMITS[B].total.join('–')}`)}${fact('Purse',fmt(S.settings.purse),'per team')}${fact('Base price',fmt(S.settings.base),'every player')}${fact('Timer',(S.settings.mins||5)+' min','per player')}${fact('Bid steps',steps[0]||'—',steps.length>1?'then '+steps.slice(1).join(' · '):'per bid')}</div>
@@ -1124,8 +1139,8 @@ function renderAuction(){
     else btn=`<button class="nextbtn" onclick="nextPlayer()">NEXT PLAYER<small>random pick${isMobile()?'':' · press N'}</small></button>`;
     const undoBtn=S.phase==='result'?`<button class="ghost" onclick="undo()">↶ Undo — reopen ${esc(P(S.result.id).n)}</button>`:'';
     const dots='';
-    if(top)stage=top+`<div class="nextrow"><div><span class="lbl">Up next</span><p>${(()=>{const ns=nextSet();return ns?`Set: <b>${ns.name}</b> · ${ns.g.length} left, picked at random`:fresh().length?'':`${unsoldList().length} unsold to go`})()}</p></div>${btn}</div><div class="after">${undoBtn}</div>`;
-    else{const last=S.log[S.log.length-1];stage=`<div class="mystery"><div class="q">?</div><h3>Who's next?</h3><p>${(()=>{const ns=nextSet();return ns?`Next set: <b>${ns.name}</b> · ${ns.g.length} player${ns.g.length===1?'':'s'}, picked at random within the set.`:'Picked at random.'})()}</p>${setListHTML()}${dots}${last?`<div class="lastline">Last: <b>${esc(last.n)}</b> ${last.type==='unsold'?'went unsold':'→ '+esc(S.teams[last.team].name)+' for '+fmt(last.price)}</div>`:''}<div class="after">${btn}</div></div>`}
+    if(top)stage=top+`<div class="nextrow"><div><span class="lbl">Up next</span><p>${(()=>{const ns=nextSet();return ns?`<b>${ns.name}</b> · ${ns.g.length} left, picked at random`:fresh().length?'':`${unsoldList().length} unsold to go`})()}</p></div>${btn}</div><div class="after">${undoBtn}</div>`;
+    else{const last=S.log[S.log.length-1];stage=`<div class="mystery"><div class="q">?</div><h3>Who's next?</h3><p>${(()=>{const ns=nextSet();return ns?`Next: <b>${ns.name}</b> · ${ns.g.length} player${ns.g.length===1?'':'s'}, picked at random within the draw.`:'Picked at random.'})()}</p>${setListHTML()}${dots}${last?`<div class="lastline">Last: <b>${esc(last.n)}</b> ${last.type==='unsold'?'went unsold':'→ '+esc(S.teams[last.team].name)+' for '+fmt(last.price)}</div>`:''}<div class="after">${btn}</div></div>`}
   }
   const mid=`<div class="stage">${stripHTML()}${stage}</div>`;
   v.innerHTML=isMobile()?`<div class="arena${S.phase==='captains'?' capph':''}">${mid}<div class="dugs">${dugout(0)}${dugout(1)}</div></div>`:`<div class="arena">${dugout(0)}${mid}${dugout(1)}</div>`;
@@ -1212,7 +1227,7 @@ function renderRules(){const n=(pool,r)=>S.players.filter(p=>p.pool===pool&&p.r=
   <div class="two"><div><h3>Pool A (per team)</h3>${tbl(A)}</div><div><h3>Pool B (per team)</h3>${tbl(B)}</div></div>
   <p>You cannot fill every Pool B role to its max (1 + 4 + 6 = 11) — a team can have at most 10 Pool B players.</p>
   <h3>Unsold players</h3><ul><li>Unsold players are auctioned again at the end, once every other player has gone under the hammer.</li></ul>
-  <h3>Bidding</h3><ul><li>Players are drawn <b>set by set</b>: Pool A batters, wicket-keepers, all-rounders, bowlers — then Pool B in the same order. Inside each set the next player is picked <b>at random</b> when the auctioneer presses NEXT PLAYER.</li><li>Each player gets <b>${S.settings.mins||5} minutes</b>. When time is up, the auctioneer marks him Sold or Unsold — nothing happens automatically.</li><li>Highest bid wins. A team that would break its limits, or leave either team unable to finish a valid ${SQUAD}, cannot bid — a pop-up says so before bidding.</li><li>If only one team can take a player, he goes to that team (base price if no bid).</li></ul>
+  <h3>Bidding</h3><ul><li>Players are auctioned in <b>5 draws</b>: Draw 1 Marquee, Draw 2 Tier 2, Draw 3 Tier 3, Draw 4 Tier 4, Draw 5 Depth. Inside each draw the next player is picked <b>at random</b> when the auctioneer presses NEXT PLAYER. Unsold players come back after Draw 5, in the same draw order.</li><li>Each player gets <b>${S.settings.mins||5} minutes</b>. When time is up, the auctioneer marks him Sold or Unsold — nothing happens automatically.</li><li>Highest bid wins. A team that would break its limits, or leave either team unable to finish a valid ${SQUAD}, cannot bid — a pop-up says so before bidding.</li><li>If only one team can take a player, he goes to that team (base price if no bid).</li></ul>
   <h3>Purse rule</h3><ul><li>Each team must always keep enough purse to buy all its remaining squad slots at the base price (${fmt(S.settings.base)} each).</li><li>So a team's <b>max bid</b> = purse left − base price × (slots still to fill after this player). Each team panel shows it, and a bid above it is not allowed.</li></ul>
   <h3>Captains</h3><ul><li>Each team's captain is chosen before the auction and joins at no cost. He counts toward the ${SQUAD} players and his pool/role limits, so each team buys ${SQUAD-1} more.</li></ul><h3>Pool C</h3><ul><li>Pool C holds players added later as replacements. A replacement takes the replaced player's place in his team — same price, and he counts in the same role slot.</li></ul></div>`}
 
@@ -1309,7 +1324,7 @@ function exportB(force){
 function importB(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>{const f=i.files[0];if(!f)return;f.text().then(t=>{let o;
   try{o=JSON.parse(t);if(!o||!Array.isArray(o.players)||!Array.isArray(o.teams)||o.teams.length<2)throw 0}catch(e){modal('Import failed','<p>That file is not a CSPL auction backup.</p>');return}
   const meta=o._backup||{};delete o._backup;
-  migrate(o);migrate2(o);const N=Object.assign(defaults(),o);N.settings=Object.assign(defaults().settings,o.settings||{});N.settings.reserve=true;
+  migrate(o);migrate2(o);migrate3(o);const N=Object.assign(defaults(),o);N.settings=Object.assign(defaults().settings,o.settings||{});N.settings.reserve=true;
   const sold=N.players.filter(p=>p.status==='sold').length;
   const when=meta.at?new Date(meta.at).toLocaleString():'unknown time';
   const stage=!N.started?'not started':N.phase==='live'?'a player on the block':N.phase==='captains'?'choosing captains':N.phase==='done'?'auction complete':'between lots';
