@@ -927,7 +927,25 @@ function drawMap(){const m={};DRAWS.forEach((d,i)=>d.pks.forEach(k=>m[k]=i));
   const holes=S.players.filter(p=>p.captain&&m[p.pk]!=null).map(p=>m[p.pk]).sort((a,b)=>a-b);
   const spare=S.players.filter(p=>DEF_CAPS.includes(p.pk)&&!p.captain&&p.status!=='withdrawn').sort((a,b)=>score(b)-score(a));
   spare.forEach((p,i)=>{m[p.pk]=holes.length>i?holes[i]:DEF_CAP_DRAW[p.pk]});return m}
-function drawIdx(p){const i=drawMap()[p.pk];return i==null?DRAWS.length:i}
+function genDraws(list){const N=DRAWS.length,n=list.length,base=Math.floor(n/N),rem=n%N,target=[...Array(N)].map((_,i)=>base+(i>=N-rem?1:0));
+  const pct=new Map(),grp=p=>p.pool+'|'+p.r,gsize={};list.forEach(p=>gsize[grp(p)]=(gsize[grp(p)]||0)+1);
+  ROLES.forEach(r=>{const g=[...list.filter(p=>p.r===r)].sort((a,b)=>score(b)-score(a)||(+b.m||0)-(+a.m||0));g.forEach((p,i)=>pct.set(p,g.length>1?i/(g.length-1):0))});
+  list.forEach(p=>{if(gsize[grp(p)]<=2)pct.set(p,.5)});
+  const order=[...list].sort((a,b)=>pct.get(a)-pct.get(b)||score(b)-score(a));
+  const cap=k=>{const m=gsize[k];return m<=2?2:m>=8?Math.ceil(m/N)+1:Math.ceil(m/3)};
+  const m={};let left=order;
+  for(let d=0;d<N;d++){const took=[],cnt={},skip=[];
+    for(const p of left){if(took.length>=target[d]){skip.push(p);continue}const k=grp(p);if(d<N-1&&(cnt[k]||0)>=cap(k)){skip.push(p);continue}if(d<N-1&&gsize[k]<=2&&!cnt[k]){const need=left.filter(x=>grp(x)===k).length;if(target[d]-took.length<need){skip.push(p);continue}}took.push(p);cnt[k]=(cnt[k]||0)+1}
+    while(took.length<target[d]&&skip.length)took.push(skip.shift());
+    took.forEach(p=>m[p.pk]=d);left=left.filter(p=>!took.includes(p))}
+  return m}
+let _dmKey='',_dm=null;
+function drawMapFor(){const caps=S.players.filter(p=>p.captain).map(p=>p.pk).sort();const key=caps.join('|')+'#'+S.players.filter(p=>p.status==='withdrawn').map(p=>p.pk).join('|')+'#'+S.players.length;
+  if(key===_dmKey&&_dm)return _dm;_dmKey=key;
+  if(caps.length===2&&DEF_CAPS.every(k=>caps.includes(k))){const m={};DRAWS.forEach((d,i)=>d.pks.forEach(k=>m[k]=i));_dm=m}
+  else _dm=genDraws(S.players.filter(p=>AUCTION_POOLS.includes(p.pool)&&!p.captain&&p.status!=='withdrawn'));
+  return _dm}
+function drawIdx(p){const i=drawMapFor()[p.pk];return i==null?DRAWS.length:i}
 function drawName(i){return i<DRAWS.length?`Draw ${i+1} · ${DRAWS[i].t}`:'Extra draw'}
 function setOf(list){for(let i=0;i<=DRAWS.length;i++){const g=list.filter(p=>drawIdx(p)===i);if(g.length)return{idx:i,g,name:drawName(i)}}return null}
 function drawList(){return fresh().length?fresh():(S.unsoldRound?unsoldList():[])}
