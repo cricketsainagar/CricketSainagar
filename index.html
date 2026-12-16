@@ -922,7 +922,12 @@ const DRAWS=[
  {t:'Tier 4',pks:['Dr Ramesh','Vamshi','Madhu','Aditya E','Viswanth','Srikanth anna','Tarun Reddy','Prajith']},
  {t:'Depth',pks:['Uday G','Shiva','Abhilash','Klaasen/Rishi (KF)','Chinna Sai','Swaroop','Manikanta','Shashank']}];
 const DRAWN=new Set(DRAWS.flatMap(d=>d.pks));
-function drawIdx(p){const i=DRAWS.findIndex(d=>d.pks.includes(p.pk));return i<0?DRAWS.length:i}
+const DEF_CAPS=['Raghavendar','Praveen'],DEF_CAP_DRAW={'Raghavendar':2,'Praveen':4};
+function drawMap(){const m={};DRAWS.forEach((d,i)=>d.pks.forEach(k=>m[k]=i));
+  const holes=S.players.filter(p=>p.captain&&m[p.pk]!=null).map(p=>m[p.pk]).sort((a,b)=>a-b);
+  const spare=S.players.filter(p=>DEF_CAPS.includes(p.pk)&&!p.captain&&p.status!=='withdrawn').sort((a,b)=>score(b)-score(a));
+  spare.forEach((p,i)=>{m[p.pk]=holes.length>i?holes[i]:DEF_CAP_DRAW[p.pk]});return m}
+function drawIdx(p){const i=drawMap()[p.pk];return i==null?DRAWS.length:i}
 function drawName(i){return i<DRAWS.length?`Draw ${i+1} · ${DRAWS[i].t}`:'Extra draw'}
 function setOf(list){for(let i=0;i<=DRAWS.length;i++){const g=list.filter(p=>drawIdx(p)===i);if(g.length)return{idx:i,g,name:drawName(i)}}return null}
 function drawList(){return fresh().length?fresh():(S.unsoldRound?unsoldList():[])}
