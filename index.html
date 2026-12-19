@@ -1042,7 +1042,7 @@ const A='Pool A',B='Pool B',C='Pool C';
 const RAM='RHB · Right-arm medium',RAF='RHB · Right-arm fast',ROB='RHB · Right-arm Off Break',RLB='RHB · Right-arm Leg Break';
 // x = [HS, AVG, SR, 4S, 6S, BEST, ECON]
 const DEFAULT_PLAYERS=[
- ['Vinay','Batter',A,RAM,['Accumulator','Aspirant'],241,5646,30,['103*','35.51','123.22',664,89,'3/18','7.44']],
+ ['Vinay','Batter',A,RAM,['Accumulator','Aspirant'],244,5818,30,['103*','35.91','123.66',691,90,'3/18','7.44']],
  ['Vijay','Batter',A,RAF,['Hard Hitter'],200,5374,7,['118','34.90','142.43',554,207,'1/0','9.60']],
  ['Sai Krishna','Batter',A,RAM,['Accumulator','Aspirant'],178,2580,15,['100*','20.64','117.38',303,24,'3/7','9.67']],
  ['Raghavendar','Batter',A,RAF,['Classicist'],227,2416,1,['74','20.13','87.85',223,15,'1/34','11.74']],
@@ -1105,15 +1105,16 @@ function freshPlayers(){return DEFAULT_PLAYERS.map((d,i)=>({id:i+1,pk:d[0],n:REN
 function defaults(){return{v:3,
   settings:{title:'CSPL Season 3',cur:'₹',purse:10000000,base:100000,mins:5,inc:'0:25k,5L:50k,10L:1L',reserve:true,sound:true,adate:'To be announced soon',venue:'To be announced soon'},
   teams:[{name:'CS VIKINGS',color:'#4b80ec'},{name:'Cool Finishers',color:'#e0485c'}],
-  players:freshPlayers(),mig_arB:true,mig_A2:true,mig_A3:true,mig_B5:true,mig_C6:true,started:false,phase:'idle',cur:null,bids:[],day:1,daySold:0,dayLots:0,lot:0,saleNo:0,
+  players:freshPlayers(),mig_arB:true,mig_A2:true,mig_A3:true,mig_B5:true,mig_C6:true,mig_D7:true,started:false,phase:'idle',cur:null,bids:[],day:1,daySold:0,dayLots:0,lot:0,saleNo:0,
   log:[],snaps:[],pre:null,result:null,timerEnd:null,pick:null,unsoldRound:false,changes:[]}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save in this browser — use Export backup')}}
 function migrate(o){if(!o||!Array.isArray(o.players)||o.mig_arB)return o;o.players.forEach(p=>{if((p.pk==='Khaleem (KF)'||p.pk==='Adi')&&p.pool===B&&p.r==='Batter'){p.r='All-rounder';if(p.slot&&p.slot.r==='Batter')p.slot.r='All-rounder'}});o.mig_arB=true;return o}
 function migrate2(o){if(!o||!Array.isArray(o.players)||o.mig_A2)return o;const mv={'Sai Kiran':['All-rounder','Batter'],'Karthik':['Wicket-keeper','All-rounder']};o.players.forEach(p=>{const m=mv[p.pk];if(m&&p.pool===A&&p.r===m[0]){p.r=m[1];if(p.slot&&p.slot.r===m[0])p.slot.r=m[1]}});o.mig_A2=true;return o}
+function migrate6(o){if(!o||!Array.isArray(o.players)||o.mig_D7)return o;const d=DEFAULT_PLAYERS.find(r=>r[0]==='Vinay'),p=o.players.find(q=>q.pk==='Vinay');if(d&&p){p.m=d[5];p.ru=d[6];p.w=d[7];p.x=d[8].slice()}o.mig_D7=true;return o}
 function migrate5(o){if(!o||!Array.isArray(o.players)||o.mig_C6)return o;const fp=freshPlayers();['Shankar','Vikram K'].forEach(k=>{if(!o.players.some(p=>p.pk===k)){const d=fp.find(p=>p.pk===k);if(d){d.id=Math.max(0,...o.players.map(p=>p.id||0))+1;o.players.push(d)}}});o.mig_C6=true;return o}
 function migrate4(o){if(!o||!Array.isArray(o.players)||o.mig_B5)return o;o.players.forEach(p=>{if(p.status!=='sold'&&BASES[p.pk]!=null)p.base=BASES[p.pk]});if(o.settings){if(!o.settings.inc||o.settings.inc==='0:25k,5L:50k,20L:1L')o.settings.inc='0:25k,5L:50k,10L:1L';}o.mig_B5=true;return o}
 function migrate3(o){if(!o||!Array.isArray(o.players)||o.mig_A3)return o;const mv={'Praveen':['All-rounder','Batter'],'Bharadwaj':['All-rounder','Bowler'],'Vamshi':['All-rounder','Bowler']};o.players.forEach(p=>{const m=mv[p.pk];if(m&&p.pool===A&&p.r===m[0]){p.r=m[1];if(p.slot&&p.slot.r===m[0])p.slot.r=m[1]}});o.mig_A3=true;return o}
-function load(){try{const j=localStorage.getItem(KEY);if(j){S=migrate5(migrate4(migrate3(migrate2(migrate(JSON.parse(j))))));S.settings.reserve=true;return}}catch(e){}S=defaults()}
+function load(){try{const j=localStorage.getItem(KEY);if(j){S=migrate6(migrate5(migrate4(migrate3(migrate2(migrate(JSON.parse(j)))))));S.settings.reserve=true;return}}catch(e){}S=defaults()}
 load();
 
 // ================= HELPERS =================
@@ -1672,7 +1673,7 @@ function exportB(force){
 function importB(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>{const f=i.files[0];if(!f)return;f.text().then(t=>{let o;
   try{o=JSON.parse(t);if(!o||!Array.isArray(o.players)||!Array.isArray(o.teams)||o.teams.length<2)throw 0}catch(e){modal('Import failed','<p>That file is not a CSPL auction backup.</p>');return}
   const meta=o._backup||{};delete o._backup;
-  migrate(o);migrate2(o);migrate3(o);migrate4(o);migrate5(o);const N=Object.assign(defaults(),o);N.settings=Object.assign(defaults().settings,o.settings||{});N.settings.reserve=true;
+  migrate(o);migrate2(o);migrate3(o);migrate4(o);migrate5(o);migrate6(o);const N=Object.assign(defaults(),o);N.settings=Object.assign(defaults().settings,o.settings||{});N.settings.reserve=true;
   const sold=N.players.filter(p=>p.status==='sold').length;
   const when=meta.at?new Date(meta.at).toLocaleString():'unknown time';
   const stage=!N.started?'not started':N.phase==='live'?'a player on the block':N.phase==='captains'?'choosing captains':N.phase==='done'?'auction complete':'between lots';
