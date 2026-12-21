@@ -938,6 +938,131 @@ html.light .shero{color:#F4F2EC}
 html.light .shero .sinfo span{background:rgba(12,13,16,.72);border-color:rgba(255,255,255,.18);color:#E3E6EC}
 html.light .shero .sinfo span b,html.light .shero .sinfo svg{color:#D9F84A}
 html.light .shero .lbl{color:#E3E6EC}
+/* ---------- big pool badge ---------- */
+.bigpool{display:inline-block;font-family:var(--cd);font-weight:800;font-size:44px;line-height:1;letter-spacing:1px;padding:6px 16px 4px;border-radius:12px;background:rgba(217,248,74,.14);color:var(--goldt);border:2px solid var(--gold);margin-bottom:10px}
+.bigpool.b{background:rgba(166,139,250,.16);color:#CDBDFF;border-color:var(--ar)}
+html.light .bigpool.b{color:#6D4FD6}
+html.light .bigpool{background:rgba(217,248,74,.35)}
+html.mobile .bigpool{font-size:30px;padding:4px 12px 2px;margin-bottom:6px;border-radius:10px}
+/* ---------- still to come ---------- */
+.coming{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.ctl{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.ccols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ccol{background:var(--s2);border:1px solid var(--line2);border-top:3px solid var(--gold);border-radius:10px;padding:8px}
+.ccol.b{border-top-color:var(--ar)}
+.ch{font-family:var(--cd);font-weight:800;font-size:18px;margin-bottom:6px}.ch span{font-family:Inter,sans-serif;font-size:11px;font-weight:600;color:var(--dim)}
+.cchip{display:flex;align-items:baseline;gap:6px;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:5px 2px;font:inherit;font-size:13px;color:var(--text);cursor:pointer;text-align:left}
+.cchip:first-of-type{border-top:0}
+.cchip b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.cchip span{font-size:11px;color:var(--dim)}
+.cchip em{font-style:normal;font-weight:800;color:var(--goldt);font-size:12px}
+.cnone{font-size:12px;color:var(--dim);padding:4px 2px}
+html.mobile .cchip{font-size:12px;padding:4px 0}
+html.mobile .ch{font-size:15px}
+/* ---------- tier intro ---------- */
+.tintro{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.tcol{background:var(--s2);border:1px solid var(--line2);border-top:3px solid var(--gold);border-radius:10px;padding:10px}
+.tcol.b{border-top-color:var(--ar)}
+.tch{font-family:var(--cd);font-weight:800;font-size:22px;margin-bottom:6px}.tch span{font-size:14px;color:var(--dim)}
+.trw{display:flex;align-items:center;gap:7px;padding:5px 0;border-top:1px solid var(--line);font-size:14px}
+.trw:first-of-type{border-top:0}
+.trw i{width:8px;height:8px;border-radius:50%;flex:none}
+.trw b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trw span{font-size:10px;font-weight:800;color:var(--dim)}
+.trw em{font-style:normal;font-weight:800;color:var(--goldt)}
+.tfirst{font-size:15px}.tinel{font-size:13px;color:var(--muted)}
+html.mobile .tintro{gap:8px}
+html.mobile .trw{font-size:12px;gap:5px}
+html.mobile .tch{font-size:17px}
+html.mobile .hero .coming,html.mobile body.docked .hero .coming{grid-column:1/-1;width:100%}
+html.light .cchip em,html.light .trw em,html.light .tchip .bb{color:#3B5200}
+/* ---------- compact live stage (desktop) ---------- */
+html:not(.mobile) .arena{gap:14px;grid-template-columns:270px minmax(0,1fr) 270px}
+html:not(.mobile) .stage{gap:10px}
+html:not(.mobile) .stage .hero .in{grid-template-columns:200px minmax(0,1fr)}
+html:not(.mobile) .stage .hero .ph{min-height:0;height:100%}
+html:not(.mobile) .stage .hero .info{padding:14px 18px;gap:7px;display:grid;grid-template-columns:minmax(0,1fr) 270px;column-gap:16px;align-content:start}
+html:not(.mobile) .stage .hero .info>*{grid-column:1}
+html:not(.mobile) .stage .hero .info>.coming{grid-column:2;grid-row:1/span 12;margin:0;border:0;padding:0;align-self:stretch}
+html:not(.mobile) .stage .bigpool{font-size:26px;padding:3px 12px 1px;margin:0;justify-self:start;border-radius:9px}
+html:not(.mobile) .stage .eyebrow{font-size:11px}
+html:not(.mobile) .stage .pname,html:not(.mobile) .stage .pname.long{font-size:52px;line-height:.9}
+html:not(.mobile) .stage .style{font-size:13px}
+html:not(.mobile) .stage .tags{margin:0}
+html:not(.mobile) .stage .big3 b{font-size:min(30px,9.5cqw)!important}
+html:not(.mobile) .stage .big3 div{padding:6px 0 6px 14px}
+html:not(.mobile) .stage .big3 div:first-child{padding-left:0}
+html:not(.mobile) .stage .big3 small{font-size:10px;margin-top:2px}
+html:not(.mobile) .stage .sm7 div{padding:5px 2px}
+html:not(.mobile) .stage .sm7 b{font-size:16px}
+html:not(.mobile) .stage .sm7 small{font-size:9px}
+html:not(.mobile) .stage .whyb{margin-top:0;font-size:12px}
+html:not(.mobile) .stage .ctl{margin-bottom:6px}
+html:not(.mobile) .stage .ccols{grid-template-columns:1fr;gap:8px}
+html:not(.mobile) .stage .ccol{padding:6px 8px}
+html:not(.mobile) .stage .ch{font-size:15px;margin-bottom:2px}
+html:not(.mobile) .stage .cchip{padding:3px 2px;font-size:12px}
+html:not(.mobile) .stage .rolechip,html:not(.mobile) .stage .poolchip{font-size:10px;padding:4px 9px}
+html:not(.mobile) .bidbar{padding:12px 20px;gap:18px;border-radius:16px}
+html:not(.mobile) .bidbar .amt{font-size:58px}
+html:not(.mobile) .ctrls input{height:46px}
+html:not(.mobile) .ctrls button{min-height:46px}
+html:not(.mobile) .strip{margin-bottom:0}
+@media (max-width:1240px){html:not(.mobile) .stage .hero .info{grid-template-columns:minmax(0,1fr) 220px}html:not(.mobile) .stage .hero .in{grid-template-columns:160px minmax(0,1fr)}}
+/* mobile: drop the still-to-come list during live bidding */
+html.mobile .stage .hero .coming{display:none}
+@media (max-width:1360px){
+html:not(.mobile) .arena{grid-template-columns:240px minmax(0,1fr) 240px}
+html:not(.mobile) .stage .hero .in{grid-template-columns:150px minmax(0,1fr)}
+html:not(.mobile) .stage .hero .info{grid-template-columns:minmax(0,1fr) 210px;padding:12px 14px}
+html:not(.mobile) .stage .pname,html:not(.mobile) .stage .pname.long{font-size:40px}
+html:not(.mobile) .stage .sm7{grid-template-columns:repeat(4,minmax(0,1fr))}
+html:not(.mobile) .bidbar .amt{font-size:48px}}
+html:not(.mobile) .bidbar{flex-wrap:nowrap}
+html:not(.mobile) .bidbar>*{min-width:0}
+@media (max-width:1360px){html:not(.mobile) .bidbar{gap:12px;padding:10px 14px}html:not(.mobile) .bidbar .timer b,html:not(.mobile) .bidbar .clock{font-size:44px}}
+@media (min-width:1600px){html:not(.mobile) .stage .hero .in{grid-template-columns:280px minmax(0,1fr)}html:not(.mobile) .stage .pname,html:not(.mobile) .stage .pname.long{font-size:64px}html:not(.mobile) .stage .hero .info{grid-template-columns:minmax(0,1fr) 320px}}
+html:not(.mobile) .stage .hero .poolchip{display:none}
+/* ---------- remaining in tier (strip) ---------- */
+.strip{flex-wrap:wrap;row-gap:6px}
+.tleft{display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:12.5px;color:var(--muted);margin-left:4px}
+.tleft>b{color:var(--text)}
+.tln{background:var(--s2);border:1px solid var(--line2);border-left:3px solid var(--gold);border-radius:6px;padding:2px 7px;color:var(--text);font-weight:600;font-size:12px}
+.tln.b{border-left-color:var(--ar)}
+html.mobile .strip{flex-wrap:nowrap}
+html.mobile .tleft{flex-wrap:nowrap;white-space:nowrap}
+/* ---------- Teams grid view ---------- */
+.tmbar{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;background:var(--s2);border:1px solid var(--line2);border-radius:999px;padding:3px}
+.seg button{background:none;border:0;color:var(--muted);font:inherit;font-weight:700;font-size:13px;padding:7px 16px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--gold);color:#0C0D10}
+.tgw{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tgc{background:var(--s1);border:1px solid var(--line);border-top:4px solid var(--tc);border-radius:16px;padding:12px}
+.tgh{display:flex;align-items:center;gap:10px}
+.tgh .crest{width:40px;height:40px;font-size:15px}
+.tgn{display:flex;flex-direction:column;min-width:0}
+.tgn b{font-family:var(--cd);font-size:24px;font-weight:800;line-height:1;text-transform:uppercase}
+.tgn span{font-size:12px;color:var(--muted)}.tgn strong{color:var(--text)}
+.tgcomp{padding:8px 0 6px}
+.tgcomp .row{gap:5px;margin-bottom:4px}
+.tgcomp .chipc{font-size:10px;padding:3px 6px}
+.mcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.mc{display:flex;align-items:center;gap:7px;background:var(--s2);border:1px solid var(--line2);border-left:3px solid var(--rc);border-radius:9px;padding:5px 7px;font:inherit;color:var(--text);cursor:pointer;text-align:left;min-width:0;height:52px}
+.mc:hover{border-color:var(--gold);border-left-color:var(--rc)}
+.mav{width:38px;height:38px;border-radius:7px;flex:none;background:#000 center 25%/cover}
+.mav.ini{background:var(--gold);color:#0C0D10;display:grid;place-items:center;font-weight:800}
+.mt{display:flex;flex-direction:column;min-width:0;flex:1}
+.mt b{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt small{font-size:10px;font-weight:700;color:var(--dim);letter-spacing:.4px}
+.mc em{font-style:normal;font-weight:800;font-size:12px;white-space:nowrap}
+.mc .capb{font-style:normal;margin-right:4px}
+.mc.empty{border:1px dashed var(--line2);border-left:1px dashed var(--line2);background:none;color:var(--dim);font-size:11px;justify-content:center;cursor:default}
+html.mobile .tgw{grid-template-columns:1fr}
+html.mobile .mcg{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:980px){html:not(.mobile) .tgw{grid-template-columns:1fr}}
+.mt small{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.mt small em{font-style:normal;font-weight:800;font-size:12px;color:var(--text);letter-spacing:0}
+.mt b{font-size:13px}
 
 
 html.light{--bg:#F3F1EA;--bg2:#ECE9E1;--s1:#FFFFFF;--s2:#F6F4EE;--s3:#E7E4DC;--line:#E0DCD2;--line2:#CFCAC0;--text:#15171C;--muted:#4F5664;--dim:#6B7280;--goldt:#4F6B00;--bat:#B7741A;--wk:#0E9469;--ar:#7652DE;--bowl:#DC3F54;--ok:#0E9469;--warn:#B7741A;--bad:#D23A50;color-scheme:light}
@@ -1000,7 +1125,8 @@ html.light .tph small{color:rgba(0,0,0,0.56)}
 html.light .tph.b{border-left:1px solid rgba(0,0,0,0.175)}
 html.light .tph.b b{color:#6D4FD6}
 html.light .trow:nth-child(even) .tcell{background:#F7F5F0}
-html.light .tneedgrid table:nth-child(2) tr:first-child th:first-child{color:#6D4FD6}</style>
+html.light .tneedgrid table:nth-child(2) tr:first-child th:first-child{color:#6D4FD6}
+html.light .bigpool.b{color:#6D4FD6}</style>
 <script>try{if(localStorage.getItem("cspl_theme")==="light")document.documentElement.classList.add("light")}catch(e){}</script>
 </head>
 <body>
@@ -1042,7 +1168,7 @@ const A='Pool A',B='Pool B',C='Pool C';
 const RAM='RHB · Right-arm medium',RAF='RHB · Right-arm fast',ROB='RHB · Right-arm Off Break',RLB='RHB · Right-arm Leg Break';
 // x = [HS, AVG, SR, 4S, 6S, BEST, ECON]
 const DEFAULT_PLAYERS=[
- ['Vinay','Batter',A,RAM,['Accumulator','Aspirant'],244,5818,30,['103*','35.91','123.66',691,90,'3/18','7.44']],
+ ['Vinay','Batter',A,RAM,['Accumulator','Aspirant'],245,5852,30,['103*','36.12','123.64',694,90,'3/18','7.44']],
  ['Vijay','Batter',A,RAF,['Hard Hitter'],200,5374,7,['118','34.90','142.43',554,207,'1/0','9.60']],
  ['Sai Krishna','Batter',A,RAM,['Accumulator','Aspirant'],178,2580,15,['100*','20.64','117.38',303,24,'3/7','9.67']],
  ['Raghavendar','Batter',A,RAF,['Classicist'],227,2416,1,['74','20.13','87.85',223,15,'1/34','11.74']],
@@ -1105,16 +1231,17 @@ function freshPlayers(){return DEFAULT_PLAYERS.map((d,i)=>({id:i+1,pk:d[0],n:REN
 function defaults(){return{v:3,
   settings:{title:'CSPL Season 3',cur:'₹',purse:10000000,base:100000,mins:5,inc:'0:25k,5L:50k,10L:1L',reserve:true,sound:true,adate:'To be announced soon',venue:'To be announced soon'},
   teams:[{name:'CS VIKINGS',color:'#4b80ec'},{name:'Cool Finishers',color:'#e0485c'}],
-  players:freshPlayers(),mig_arB:true,mig_A2:true,mig_A3:true,mig_B5:true,mig_C6:true,mig_D7:true,started:false,phase:'idle',cur:null,bids:[],day:1,daySold:0,dayLots:0,lot:0,saleNo:0,
+  players:freshPlayers(),mig_arB:true,mig_A2:true,mig_A3:true,mig_B5:true,mig_C6:true,mig_D8:true,mig_E9:true,started:false,phase:'idle',cur:null,bids:[],day:1,daySold:0,dayLots:0,lot:0,saleNo:0,
   log:[],snaps:[],pre:null,result:null,timerEnd:null,pick:null,unsoldRound:false,changes:[]}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save in this browser — use Export backup')}}
 function migrate(o){if(!o||!Array.isArray(o.players)||o.mig_arB)return o;o.players.forEach(p=>{if((p.pk==='Khaleem (KF)'||p.pk==='Adi')&&p.pool===B&&p.r==='Batter'){p.r='All-rounder';if(p.slot&&p.slot.r==='Batter')p.slot.r='All-rounder'}});o.mig_arB=true;return o}
 function migrate2(o){if(!o||!Array.isArray(o.players)||o.mig_A2)return o;const mv={'Sai Kiran':['All-rounder','Batter'],'Karthik':['Wicket-keeper','All-rounder']};o.players.forEach(p=>{const m=mv[p.pk];if(m&&p.pool===A&&p.r===m[0]){p.r=m[1];if(p.slot&&p.slot.r===m[0])p.slot.r=m[1]}});o.mig_A2=true;return o}
-function migrate6(o){if(!o||!Array.isArray(o.players)||o.mig_D7)return o;const d=DEFAULT_PLAYERS.find(r=>r[0]==='Vinay'),p=o.players.find(q=>q.pk==='Vinay');if(d&&p){p.m=d[5];p.ru=d[6];p.w=d[7];p.x=d[8].slice()}o.mig_D7=true;return o}
+function migrate7(o){if(!o||!Array.isArray(o.players)||o.mig_E9)return o;o.players.forEach(p=>{if(p.captain&&p.status==='sold'&&!p.price)p.price=p.base||0});o.mig_E9=true;return o}
+function migrate6(o){if(!o||!Array.isArray(o.players)||o.mig_D8)return o;const d=DEFAULT_PLAYERS.find(r=>r[0]==='Vinay'),p=o.players.find(q=>q.pk==='Vinay');if(d&&p){p.m=d[5];p.ru=d[6];p.w=d[7];p.x=d[8].slice()}o.mig_D8=true;return o}
 function migrate5(o){if(!o||!Array.isArray(o.players)||o.mig_C6)return o;const fp=freshPlayers();['Shankar','Vikram K'].forEach(k=>{if(!o.players.some(p=>p.pk===k)){const d=fp.find(p=>p.pk===k);if(d){d.id=Math.max(0,...o.players.map(p=>p.id||0))+1;o.players.push(d)}}});o.mig_C6=true;return o}
 function migrate4(o){if(!o||!Array.isArray(o.players)||o.mig_B5)return o;o.players.forEach(p=>{if(p.status!=='sold'&&BASES[p.pk]!=null)p.base=BASES[p.pk]});if(o.settings){if(!o.settings.inc||o.settings.inc==='0:25k,5L:50k,20L:1L')o.settings.inc='0:25k,5L:50k,10L:1L';}o.mig_B5=true;return o}
 function migrate3(o){if(!o||!Array.isArray(o.players)||o.mig_A3)return o;const mv={'Praveen':['All-rounder','Batter'],'Bharadwaj':['All-rounder','Bowler'],'Vamshi':['All-rounder','Bowler']};o.players.forEach(p=>{const m=mv[p.pk];if(m&&p.pool===A&&p.r===m[0]){p.r=m[1];if(p.slot&&p.slot.r===m[0])p.slot.r=m[1]}});o.mig_A3=true;return o}
-function load(){try{const j=localStorage.getItem(KEY);if(j){S=migrate6(migrate5(migrate4(migrate3(migrate2(migrate(JSON.parse(j)))))));S.settings.reserve=true;return}}catch(e){}S=defaults()}
+function load(){try{const j=localStorage.getItem(KEY);if(j){S=migrate7(migrate6(migrate5(migrate4(migrate3(migrate2(migrate(JSON.parse(j))))))));S.settings.reserve=true;return}}catch(e){}S=defaults()}
 load();
 
 // ================= HELPERS =================
@@ -1131,7 +1258,9 @@ function count(t,pool,role){return roster(t).filter(p=>{const s=slotOf(p);return
 function spent(t){return roster(t).reduce((a,p)=>a+(p.price||0),0)}
 function left(t){return S.settings.purse-spent(t)}
 function slots(t){return SQUAD-roster(t).length}
-function reserveFor(t){const k=Math.max(0,slots(t)-1);if(!k)return 0;const cp=S.phase==='live'?S.cur:null;const av=S.players.filter(p=>AUCTION_POOLS.includes(p.pool)&&(p.status==='pending'||p.status==='unsold')&&p.id!==cp).map(p=>eb(p)||S.settings.base).sort((a,b)=>a-b);let s=0;for(let i=0;i<k;i++)s+=av[i]!=null?av[i]:S.settings.base;return s}
+function reserveFor(t){let k=Math.max(0,slots(t)-1);if(!k)return 0;const cp=S.phase==='live'?curP():null;let av=S.players.filter(p=>AUCTION_POOLS.includes(p.pool)&&!p.captain&&(p.status==='pending'||p.status==='unsold')&&(!cp||p.id!==cp.id));let s=0;const used=new Set();
+  Object.entries(LIMITS[A]).forEach(([r,v])=>{if(r==='total')return;let need=Math.max(0,v[0]-count(t,A,r)-(cp&&cp.pool===A&&cp.r===r?1:0));const g=av.filter(p=>p.pool===A&&p.r===r).sort((a,b)=>eb(a)-eb(b));for(let i=0;i<need&&k>0;i++){const p=g[i];s+=p?eb(p):S.settings.base;if(p)used.add(p.id);k--}});
+  const rest=av.filter(p=>!used.has(p.id)).map(p=>eb(p)||S.settings.base).sort((a,b)=>a-b);for(let i=0;i<k;i++)s+=rest[i]!=null?rest[i]:S.settings.base;return s}
 function maxBid(t){return left(t)-reserveFor(t)}
 function photoOf(p){return p.photo||(typeof PHOTOS!=='undefined'&&PHOTOS[p.pk||p.n])||''}
 function initials(n){return String(n).replace(/\(.*?\)/g,'').split(/[\s/]+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase()}
@@ -1178,7 +1307,7 @@ function outOfPurse(t){return left(t)<S.settings.base}
 function elig(t){const p=curP();if(!p)return null;const r=eligibility(t,p);if(r)return r;if(maxBid(t)<eb(p))return`can't afford him and still fill its other empty slots at base prices.`;return null}
 
 // ================= SNAPSHOTS (roll back) =================
-function eb(p){return p.us&&p.r!=='Wicket-keeper'?Math.min(p.base,100000):p.base}
+function eb(p){return p.us&&p.pool===B&&p.r!=='Wicket-keeper'?Math.min(p.base,100000):p.base}
 function unsOk(){const p=curP();return!!p&&S.phase==='live'&&!S.bids.length&&p.r!=='Wicket-keeper'}
 function core(){return{pl:S.players.map(p=>[p.id,p.status,p.team,p.price,p.slot,!!p.us]),day:S.day,daySold:S.daySold,dayLots:S.dayLots,lot:S.lot,saleNo:S.saleNo,unsoldRound:S.unsoldRound}}
 function restore(c){const m=new Map(c.pl.map(a=>[a[0],a]));S.players.forEach(p=>{const a=m.get(p.id);if(a){p.status=a[1];p.team=a[2];p.price=a[3];p.slot=a[4];if(a.length>5)p.us=a[5]}});
@@ -1241,17 +1370,17 @@ function nextPlayer(){
   const st=setOf(pool),grp=st?st.g:pool;const p=grp[Math.floor(Math.random()*grp.length)];
   p.status='pending';S.cur=p.id;S.lot++;S.dayLots++;S.bids=[];S.result=null;S.pre=null;S.phase='live';
   S.timerEnd=Date.now()+(S.settings.mins||5)*60000;paused=false;
-  save();render();startTimer();sfx('next');if(!autoGo())eligPopup();
+  save();render();startTimer();sfx('next');if(!autoGo()&&!tierIntro(curP()))eligPopup();
 }
 let capQ=['',''];
 let capEdit=[false,false];
 function capSelect(t,id){const o=S.capPick[1-t];if(o===id){toast('Already captain of the other team');return}S.capPick[t]=id;capEdit[t]=false;capQ[t]='';save();renderAuction();if(isMobile()){const n=S.capPick[1-t]==null?document.getElementById('capq'+(1-t)):document.querySelector('.capready');if(n)n.scrollIntoView({behavior:'smooth',block:'center'})}}
 function confirmCaptains(){const[c0,c1]=S.capPick;if(c0==null||c1==null){toast('Pick a captain for both teams');return}
   const p0=P(c0),p1=P(c1);
-  p0.status='sold';p0.team=0;p0.price=0;p0.slot={pool:p0.pool,r:p0.r};p0.captain=true;
+  p0.status='sold';p0.team=0;p0.price=p0.base;p0.slot={pool:p0.pool,r:p0.r};p0.captain=true;
   const why=eligibility(1,p1);
   if(why||!feasible()){p0.status='pending';p0.team=null;p0.slot=null;p0.captain=false;modal('Captains don\'t fit',`<p>With these two captains the rest of the squad can't make two valid teams of ${SQUAD}. Pick a different pair.</p>`);return}
-  p1.status='sold';p1.team=1;p1.price=0;p1.slot={pool:p1.pool,r:p1.r};p1.captain=true;
+  p1.status='sold';p1.team=1;p1.price=p1.base;p1.slot={pool:p1.pool,r:p1.r};p1.captain=true;
   S.capSnap=core();S.phase='idle';save();render();toast('Captains set — start the auction')}
 function skipCaptains(){S.capSnap=core();S.phase='idle';save();render()}
 function startUnsoldRound(){S.unsoldRound=true;save();nextPlayer()}
@@ -1268,7 +1397,7 @@ const curBid=()=>S.bids.length?S.bids[S.bids.length-1]:null;
 function nextBid(){const b=curBid(),p=curP();return b?b.amt+incStep(b.amt):(p?eb(p):S.settings.base)}
 function placeBid(t,amt){const p=curP();if(!p||S.phase!=='live')return;if(elig(t))return;{const cb=curBid();if(cb&&cb.team===t){toast(S.teams[t].name+' already has the highest bid ('+fmt(cb.amt)+')');return}}
   const b=curBid();amt=amt||nextBid();if(b&&amt<=b.amt)return;if(amt<eb(p))amt=eb(p);
-  if(amt>maxBid(t)){modal('Bid too high',`<p>${esc(S.teams[t].name)} can bid at most <b>${fmt(maxBid(t))}</b> — it must keep ${fmt(reserveFor(t))} to fill its ${Math.max(0,slots(t)-1)} other empty slot${slots(t)===2?'':'s'} at base prices.</p>`);return}
+  if(amt>maxBid(t)){modal('Bid too high',`<p>${esc(S.teams[t].name)} can bid at most <b>${fmt(maxBid(t))}</b> — it must keep ${fmt(reserveFor(t))} (Pool A minimums first) to fill its ${Math.max(0,slots(t)-1)} other empty slot${slots(t)===2?'':'s'} at base prices.</p>`);return}
   S.bids.push({team:t,amt});sfx('bid');save();renderAuction()}
 function sell(){const p=curP();if(!p||S.phase!=='live')return;let t,amt;const b=curBid();
   if(b){t=b.team;amt=b.amt}else{const ok=[0,1].filter(x=>!elig(x));if(ok.length===1){t=ok[0];amt=Math.min(eb(p),left(t))}else{modal('No bids yet',p.r==='Wicket-keeper'?'<p>Nobody has bid. Keepers cannot go unsold — one team must bid at least his base price.</p>':'<p>Nobody has bid. Use <b>Unsold</b> if no team wants him.</p>');return}}
@@ -1288,9 +1417,9 @@ function undo(){
   toast('Undo only works for the current player. Use Settings → Roll back for older lots.')}
 // purse rule: picking mode
 function pickPlayer(id){if(!S.pick)return;const p=P(id),t=S.pick.by;if(eligibility(t,p))return;
-  p.status='sold';p.team=t;p.price=0;p.slot={pool:p.pool,r:p.r};S.saleNo++;S.log.push({lot:++S.lot,sale:S.saleNo,day:S.day,id,n:p.n,type:'picked',team:t,price:0});S.snaps.push(core());save();checkPickDone();render()}
+  const pr=eb(p);p.status='sold';p.team=t;p.price=pr;p.slot={pool:p.pool,r:p.r};S.saleNo++;S.log.push({lot:++S.lot,sale:S.saleNo,day:S.day,id,n:p.n,type:'picked',team:t,price:pr});S.snaps.push(core());save();checkPickDone();render()}
 function checkPickDone(){if(!S.pick)return;const{by,out}=S.pick;if(roster(by).length<SQUAD)return;
-  S.players.filter(p=>(p.status==='pending'||p.status==='unsold')&&AUCTION_POOLS.includes(p.pool)).forEach(p=>{p.status='sold';p.team=out;p.price=0;p.slot={pool:p.pool,r:p.r};S.saleNo++;S.log.push({lot:++S.lot,sale:S.saleNo,day:S.day,id:p.id,n:p.n,type:'assigned',team:out,price:0})});
+  S.players.filter(p=>(p.status==='pending'||p.status==='unsold')&&AUCTION_POOLS.includes(p.pool)).forEach(p=>{const pr=eb(p);p.status='sold';p.team=out;p.price=pr;p.slot={pool:p.pool,r:p.r};S.saleNo++;S.log.push({lot:++S.lot,sale:S.saleNo,day:S.day,id:p.id,n:p.n,type:'assigned',team:out,price:pr})});
   S.snaps.push(core());S.pick=null;S.cur=null;S.phase='done';save();render()}
 
 // ================= TIMER / SOUND =================
@@ -1375,7 +1504,7 @@ function showPlayer(id){const p=P(id);if(!p)return;const sold=p.status==='sold'&
   let el=$('#pmodal');if(!el){el=document.createElement('div');el.id='pmodal';el.className='pmodal';el.onclick=ev=>{if(ev.target===el||ev.target.classList.contains('pbox'))closePlayer()};document.body.appendChild(el)}
   el.innerHTML=`<div class="pbox" role="dialog" aria-modal="true" aria-label="${esc(p.n)}"><button class="pclose" aria-label="Close" onclick="closePlayer()">${IC('<path d="M18 6 6 18M6 6l12 12"/>')}</button>
    <div class="hero"><div class="in">${ph(p,'ph',120)}<span class="rolechip" style="--rc:${RC[p.r]}">${p.r.toUpperCase()}</span><span class="poolchip">${p.pool.toUpperCase()}</span></div>
-   <div class="info"><div class="pstat ${live?'live':''}" style="${sold?'--c:'+T.color:''}">${sold?'<i></i>':''}${st}</div><div class="pname ${p.n.length>10?'long':''}">${esc(p.n).replace(/\//g,'/<wbr>')}</div><div class="style">${esc(p.s||'')}</div>${tagsBlock(p)}${statsBlock(p)}<div class="base">Base price <b>${fmt(eb(p))}</b>${sold&&!p.captain?` · Bought for <b>${fmt(p.price)}</b>`:''}</div><div class="whyb">Why ${fmt(p.base)}: ${esc(whyBase(p))}${p.us?` · went unsold, so re-auctioned from ${fmt(eb(p))}`:''}</div></div></div></div></div>`;
+   <div class="info"><div class="bigpool ${p.pool===B?'b':''}">${p.pool.toUpperCase()}</div><div class="pstat ${live?'live':''}" style="${sold?'--c:'+T.color:''}">${sold?'<i></i>':''}${st}</div><div class="pname ${p.n.length>10?'long':''}">${esc(p.n).replace(/\//g,'/<wbr>')}</div><div class="style">${esc(p.s||'')}</div>${tagsBlock(p)}${statsBlock(p)}<div class="base">Base price <b>${fmt(eb(p))}</b>${sold&&!p.captain?` · Bought for <b>${fmt(p.price)}</b>`:''}</div><div class="whyb">Why ${fmt(p.base)}: ${esc(whyBase(p))}${p.us&&eb(p)<p.base?` · went unsold, so re-auctioned from ${fmt(eb(p))}`:''}</div></div></div></div></div>`;
   el.classList.add('on')}
 function closePlayer(){const el=$('#pmodal');if(el)el.classList.remove('on')}
 const ARW=20;
@@ -1394,13 +1523,22 @@ function slotBox(p){return`<span class="slotbox" title="How many more ${p.pool} 
 function statsBlock(p){return`<div class="big3"><div><b>${fnum(p.m)}</b><small>MAT</small></div><div><b>${fnum(p.ru)}</b><small>RUNS</small></div><div><b>${fnum(p.w)}</b><small>WKTS</small></div></div>
   ${p.x?`<div class="sm7">${XL.map((k,i)=>`<div><b>${fnum(p.x[i])}</b><small>${k}</small></div>`).join('')}</div>`:''}`}
 function tagsBlock(p){return`<div class="tags">${p.note?`<span class="tag tn">${esc(p.note)}</span>`:''}${(p.t||[]).map((x,i)=>`<span class="tag t${i?1:0}">${esc(x)}</span>`).join('')}</div>`}
+function tierShort(p){const i=drawIdx(p);return i<DRAWS.length?(DRAWS[i].t==='Depth'?'Depth':DRAWS[i].t.replace('Tier ','T')):'Extra'}
+function comingHTML(p){const left=S.players.filter(x=>x.id!==p.id&&!x.captain&&x.r===p.r&&AUCTION_POOLS.includes(x.pool)&&(x.status==='pending'||x.status==='unsold'));
+  const col=pool=>{const g=left.filter(x=>x.pool===pool).sort((a,b)=>a.n.localeCompare(b.n));return`<div class="ccol ${pool===B?'b':''}"><div class="ch">${pool} <span>${g.length} remaining</span></div>${g.length?g.map(x=>`<button class="cchip" onclick="showPlayer(${x.id})"><b>${esc(x.n)}</b></button>`).join(''):'<div class="cnone">None remaining</div>'}</div>`};
+  return`<div class="coming"><div class="ctl">Remaining ${p.r.toLowerCase()}s</div><div class="ccols">${col(A)}${col(B)}</div></div>`}
+function tierIntro(p){if(S.unsoldRound||!p)return false;const i=drawIdx(p);if(i>=DRAWS.length)return false;const g=S.players.filter(x=>!x.captain&&AUCTION_POOLS.includes(x.pool)&&x.status!=='withdrawn'&&drawIdx(x)===i);if(!g.every(x=>x.id===p.id||x.status==='pending'))return false;
+  const col=pool=>{const l=g.filter(x=>x.pool===pool).sort((a,b)=>ROLES.indexOf(a.r)-ROLES.indexOf(b.r)||rawR(b)-rawR(a));return`<div class="tcol ${pool===B?'b':''}"><div class="tch">${pool} <span>${l.length}</span></div>${l.map(x=>`<div class="trw"><i style="background:${RC[x.r]}"></i><b>${esc(x.n)}</b><span>${RS[x.r]}</span><em>${fmt(eb(x))}</em></div>`).join('')||'<div class="cnone">None</div>'}</div>`};
+  const inel=[0,1].map(t=>{const w=elig(t);return w?`<p class="tinel"><b style="color:${S.teams[t].color}">${esc(S.teams[t].name)}</b> cannot bid for ${esc(p.n)}: ${esc(w)}</p>`:''}).join('');
+  modal(`Draw ${i+1} · ${DRAWS[i].t} starts`,`<p>${g.length} players in this tier. The order inside the tier is random.</p><div class="tintro">${col(A)}${col(B)}</div>${inel}`);return true}
 function heroCard(p,extraCls,overlay){const u=photoOf(p);
   return`<div class="hero ${extraCls||''}">${u?`<div class="bgph" style="background-image:url('${u}')"></div>`:''}<div class="in">
    ${ph(p,'ph',120)}<span class="rolechip" style="--rc:${RC[p.r]}">${p.r.toUpperCase()}</span><span class="poolchip">${p.pool.toUpperCase()}</span></div>
-   <div class="info"><div class="eyebrow">LOT ${S.lot} · ${S.unsoldRound?'UNSOLD ROUND':'SALE '+(S.saleNo+(S.phase==='live'?1:0))+' OF '+SQUAD*2}</div><div class="pname ${p.n.length>10?'long':''}">${esc(p.n).replace(/\//g,'/<wbr>')}</div><div class="style">${esc(p.s||'')}</div>${tagsBlock(p)}${statsBlock(p)}<div class="base herobox">Base price <b style="color:var(--text)">${fmt(eb(p))}</b> · slots left ${slotBox(p)}</div><div class="whyb">${p.us?`<b style="color:var(--goldt)">Unsold round: base dropped to ${fmt(eb(p))}</b> (was ${fmt(p.base)}). `:''}Why ${fmt(p.base)}: ${esc(whyBase(p))}</div></div></div>${overlay||''}</div>`}
+   <div class="info"><div class="bigpool ${p.pool===B?'b':''}">${p.pool.toUpperCase()}</div><div class="eyebrow">LOT ${S.lot} · ${S.unsoldRound?'UNSOLD ROUND':'SALE '+(S.saleNo+(S.phase==='live'?1:0))+' OF '+SQUAD*2}</div><div class="pname ${p.n.length>10?'long':''}">${esc(p.n).replace(/\//g,'/<wbr>')}</div><div class="style">${esc(p.s||'')}</div>${tagsBlock(p)}${statsBlock(p)}<div class="base herobox">Base price <b style="color:var(--text)">${fmt(eb(p))}</b> · slots left ${slotBox(p)}</div><div class="whyb">${p.us&&eb(p)<p.base?`<b style="color:var(--goldt)">Unsold round: base dropped to ${fmt(eb(p))}</b> (was ${fmt(p.base)}). `:''}Why ${fmt(p.base)}: ${esc(whyBase(p))}</div>${S.phase==='live'&&p.id===S.cur?comingHTML(p):''}</div></div>${overlay||''}</div>`}
 function setListHTML(){const dl=drawList(),ns=setOf(dl);const all=S.players.filter(p=>AUCTION_POOLS.includes(p.pool)&&p.status!=='withdrawn');const idxs=[...DRAWS.keys(),...(all.some(p=>drawIdx(p)===DRAWS.length)?[DRAWS.length]:[])];
   return`<div class="setlist">${idxs.map(i=>{const left=dl.filter(p=>drawIdx(p)===i).length,now=ns&&ns.idx===i;return`<span class="${now?'now':left?'':'done'}">${i<DRAWS.length?'Draw '+(i+1)+' · '+DRAWS[i].t:'Extra'}${left?' · '+left:''}</span>`}).join('')}</div>${ns?`<div class="drawnames">Still in ${ns.name}: <b>${ns.g.map(p=>esc(p.n)+(p.pool===B?' (B)':'')).join(', ')}</b></div>`:''}`}
-function stripHTML(){const unsold=unsoldList().length;const cp=S.phase==='live'?curP():null,ns=cp?null:nextSet();const setTxt=cp?drawName(drawIdx(cp)):ns?`NEXT · ${ns.name}`:'';return`<div class="strip">${S.phase==='live'?`<span class="pill live">LIVE · LOT ${S.lot}</span>`:''}${setTxt?`<span class="pill set">${setTxt.toUpperCase()}${ns?` <b>${ns.g.length}</b>`:''}</span>`:''}<span class="pill">SALE <b>${S.saleNo}</b> / ${auctionTotal()}</span><span class="pill">FRESH LEFT <b>${fresh().length}</b></span>${unsold?`<span class="pill">UNSOLD <b>${unsold}</b></span>`:''}</div>`}
+function tierLeftHTML(cp){if(!cp||S.unsoldRound)return'';const i=drawIdx(cp);const g=S.players.filter(x=>x.id!==cp.id&&!x.captain&&AUCTION_POOLS.includes(x.pool)&&x.status==='pending'&&drawIdx(x)===i).sort((a,b)=>a.n.localeCompare(b.n));return`<span class="tleft"><b>${g.length}</b> more in this tier${g.length?': ':''}${g.map(x=>`<span class="tln ${x.pool===B?'b':''}">${esc(x.n)}</span>`).join('')}</span>`}
+function stripHTML(){const unsold=unsoldList().length;const cp=S.phase==='live'?curP():null,ns=cp?null:nextSet();const setTxt=cp?drawName(drawIdx(cp)):ns?`NEXT · ${ns.name}`:'';return`<div class="strip">${S.phase==='live'?`<span class="pill live">LIVE · LOT ${S.lot}</span>`:''}${setTxt?`<span class="pill set">${setTxt.toUpperCase()}${ns?` <b>${ns.g.length}</b>`:''}</span>`:''}<span class="pill">SALE <b>${S.saleNo}</b> / ${auctionTotal()}</span><span class="pill">FRESH LEFT <b>${fresh().length}</b></span>${unsold?`<span class="pill">UNSOLD <b>${unsold}</b></span>`:''}${tierLeftHTML(cp)}</div>`}
 function renderAuction(){
   const v=$('#v-auction');
   if(!S.started){const ap=S.players.filter(p=>AUCTION_POOLS.includes(p.pool)&&p.status!=='withdrawn'),nA=ap.filter(p=>p.pool===A).length,nB=ap.length-nA;
@@ -1480,8 +1618,14 @@ function renderCards(){
    ${sold?`<div class="ribbon" style="--tc:${S.teams[p.team].color}"><span>${p.captain?'CAPTAIN · ':''}${esc(S.teams[p.team].name)}</span><span>${p.captain?'':fmt(p.price)}</span></div>`:''}</div>`}).join('')}</div>`}
 
 // ================= RENDER: TEAMS =================
-function renderTeams(){
-  $('#v-teams').innerHTML=`<div class="row no-m" style="margin-bottom:16px"><button class="btn y" onclick="csv()">Download results (CSV)</button></div><div class="two">${[0,1].map(t=>{const T=S.teams[t],rs=roster(t);
+let tmView=(()=>{try{return localStorage.getItem('cspl_tmview')||'grid'}catch(e){return'grid'}})();
+function setTm(v){tmView=v;try{localStorage.setItem('cspl_tmview',v)}catch(e){}renderTeams()}
+function teamGrid(){return`<div class="tgw">${[0,1].map(t=>{const T=S.teams[t],rs=roster(t);const sorted=[...rs].sort((a,b)=>ROLES.indexOf(slotOf(a).r)-ROLES.indexOf(slotOf(b).r)||(b.captain-a.captain)||b.price-a.price);
+  const cards=sorted.map(p=>{const r=slotOf(p).r;return`<button class="mc" style="--rc:${RC[r]}" onclick="showPlayer(${p.id})">${ph(p,'mav',13)}</div><span class="mt"><b>${p.captain?'<i class="capb">C</i>':''}${esc(p.n)}</b><small><span>${RS[r]} · ${p.pool===A?'A':'B'}</span><em>${fmt(p.price)}</em></small></span></button>`}).join('')+Array.from({length:Math.max(0,SQUAD-rs.length)},()=>'<div class="mc empty">open slot</div>').join('');
+  return`<div class="tgc" style="--tc:${T.color}"><div class="tgh"><div class="crest" style="--c:${T.color}">${esc(initials(T.name))}</div><div class="tgn"><b style="color:${T.color}">${esc(T.name)}</b><span>${rs.length}/${SQUAD} · Spent ${fmt(spent(t))} · Left <strong>${fmt(left(t))}</strong></span></div></div><div class="comp tgcomp">${compRow(t,A)}${compRow(t,B)}</div><div class="mcg">${cards}</div></div>`}).join('')}</div>`}
+function renderTeams(){const tg=`<div class="row no-m tmbar" style="margin-bottom:12px"><div class="seg"><button class="${tmView==='grid'?'on':''}" onclick="setTm('grid')">Grid</button><button class="${tmView==='list'?'on':''}" onclick="setTm('list')">List</button></div><button class="btn y" onclick="csv()">Download results (CSV)</button></div>`;
+  if(tmView==='grid'){$('#v-teams').innerHTML=tg+teamGrid();return}
+  $('#v-teams').innerHTML=tg+`<div class="two">${[0,1].map(t=>{const T=S.teams[t],rs=roster(t);
    return`<div class="panel" style="border-top:4px solid ${T.color}"><div class="row"><div class="crest" style="--c:${T.color}">${esc(initials(T.name))}</div><div><h2 style="color:${T.color}">${esc(T.name)}</h2><div style="color:var(--muted);font-size:13px">${rs.length}/${SQUAD} players · Spent ${fmt(spent(t))} · Left ${fmt(left(t))}</div></div></div>
    <div class="comp" style="padding:12px 0">${compRow(t,A)}${compRow(t,B)}</div>
    ${ROLES.map(r=>{const g=rankSort(rs.filter(p=>slotOf(p).r===r));return g.length?`<div style="margin-top:12px;color:${RC[r]};font-weight:800;font-size:12px;letter-spacing:2px">${RI[r]} ${r.toUpperCase()}S · ${g.length}</div><table class="tbl">${g.map(p=>{const e=S.log.find(l=>l.id===p.id&&l.type!=='unsold');return`<tr class="clk" onclick="showPlayer(${p.id})"><td style="width:46px">${ph(p,'av',14)}</div></td><td>${p.captain?'<b class="capb">C</b>':''}${esc(p.n)}<span class="s">${p.captain?'Captain · ':''}${p.pool}${e&&e.sale?' · Sale '+e.sale:''}</span></td><td style="text-align:right">${fmt(p.price)}</td></tr>`}).join('')}</table>`:''}).join('')||'<div class="empty">No players yet</div>'}</div>`}).join('')}</div>`}
@@ -1564,7 +1708,7 @@ function renderRules(){const n=(pool,r)=>S.players.filter(p=>p.pool===pool&&p.r=
   const steps=String(S.settings.inc||'').split(',').map(x=>x.split(':')).filter(x=>x.length===2).map(([f,st],i,a)=>`<tr><td>${f==='0'?'Opening bid':'₹'+f.replace('L',' L')} ${i<a.length-1?'to below ₹'+a[i+1][0].replace('L',' L'):'and above'}</td><td>+ ₹${st.replace('k',',000').replace('L',' L')}</td></tr>`).join('');
   $('#v-rules').innerHTML=`<div class="panel rules"><h2>Auction rules</h2>
   <h3>1. The basics</h3><ul><li>Two teams: <b>${T0}</b> and <b>${T1}</b>.</li><li>Each team gets a purse of <b>${fmt(S.settings.purse)}</b> to buy players.</li><li>There are ${nA+nB} players: ${nA} in <b>Pool A</b> and ${nB} in <b>Pool B</b>.</li><li>Each team must end with <b>exactly ${SQUAD} players</b>. The auction is over when both teams have ${SQUAD}.</li></ul>
-  <h3>2. Captains</h3><ul><li>Each team picks its captain before the auction starts${cps.length===2?` (this season: <b>${esc(cps[0].n)}</b> for ${esc(S.teams[cps[0].team].name)}, <b>${esc(cps[1].n)}</b> for ${esc(S.teams[cps[1].team].name)})`:''}.</li><li>A captain joins his team <b>free (₹0)</b>. He counts as one of the ${SQUAD} players and fills a slot in his own pool and role, so each team buys <b>${SQUAD-1}</b> more players.</li><li>The other ${nA+nB-2} players all go into the auction.</li></ul>
+  <h3>2. Captains</h3><ul><li>Each team picks its captain before the auction starts${cps.length===2?` (this season: <b>${esc(cps[0].n)}</b> for ${esc(S.teams[cps[0].team].name)}, <b>${esc(cps[1].n)}</b> for ${esc(S.teams[cps[1].team].name)})`:''}.</li><li>A captain is <b>not free</b>: he joins his team at <b>his own base price</b>, and that amount comes out of the team's purse as soon as captains are confirmed${cps.length===2?` (${esc(cps[0].n)} ${fmt(cps[0].price)}, ${esc(cps[1].n)} ${fmt(cps[1].price)})`:''}. He counts as one of the ${SQUAD} players and fills a slot in his own pool and role, so each team buys <b>${SQUAD-1}</b> more players.</li><li>The other ${nA+nB-2} players all go into the auction.</li></ul>
   <h3>3. Squad limits</h3><p>Every team must stay inside these numbers. <b>Min</b> = the team must finish with at least this many. <b>Max</b> = the team can never go above this. "Available" is how many such players there are in total.</p>
   <div class="two"><div><h3>Pool A (per team)</h3>${tbl(A)}</div><div><h3>Pool B (per team)</h3>${tbl(B)}</div></div>
   <ul><li>Pool A + Pool B must add up to ${SQUAD}: for example 10 + 11, 11 + 10 or 12 + 9.</li><li>Pool B role maxes add up to more than 11, but a team can still only have 11 Pool B players in total.</li><li>The app checks these limits on every bid. The small <b>CV | CF</b> boxes (on the player card and in the Auction List) show how many more players of that pool and role each team can still buy. "2" means exactly 2 more; "1–3" means at least 1 more is needed and up to 3 are allowed; "0" means that team is full for that slot.</li></ul>
@@ -1574,9 +1718,9 @@ function renderRules(){const n=(pool,r)=>S.players.filter(p=>p.pool===pool&&p.r=
   <ul><li>A team cannot bid twice in a row. While a team holds the highest bid, its button shows HIGHEST BID and is locked until the other team bids.</li><li>The auctioneer can type a <b>jump bid</b> (for example 8L) if a team calls out a bigger amount; it must be above the current bid.</li><li>Each player has <b>${S.settings.mins||5} minutes</b>. The timer can be paused. Nothing happens on its own when time runs out: the auctioneer presses SOLD or UNSOLD.</li><li><b>SOLD</b> gives the player to the highest bidder at that price, and the money comes out of that team's purse.</li><li>If nobody bids, press <b>UNSOLD</b>. Once the first bid is made, UNSOLD is locked: the player can only be SOLD (use Undo bid if a bid was a mistake).</li><li>If only one team is allowed to take a player (the other is full in that slot or cannot afford him), he goes to that team <b>automatically at his base price</b> as soon as he comes up. There is no bidding. Example: once one wicket-keeper is sold, the next keeper goes straight to the other team at his base price.</li><li><b>Wicket-keepers can never go unsold.</b> One team must take a keeper, at least at his base price.</li></ul>
   <h3>7. Who is allowed to bid</h3><ul><li>A team cannot bid for a player if buying him would break its squad limits (for example a 4th Pool A bowler).</li><li>A team also cannot bid if taking him would leave either team unable to finish with a valid ${SQUAD} from the players who are left.</li><li>When a player comes up, the app shows a pop-up if a team cannot bid for him, with the reason. That team's bid button is greyed out.</li><li>If that leaves only one team able to take him, he goes to that team automatically at his base price (see Bidding).</li></ul>
   <h3>8. Wicket-keepers</h3><ul><li>Each team must have exactly <b>1 Pool A wicket-keeper</b>, and there are exactly 2 Pool A keepers, so each team gets one.</li><li>A keeper <b>can never go unsold</b>. The UNSOLD button stays locked for him. If nobody bids, one team must bid at least his base price.</li><li>A keeper's base price never comes down.</li><li>As soon as one keeper is sold, the other keeper goes <b>automatically</b> to the other team at his base price when he comes up. There is no bidding for him.</li></ul>
-  <h3>9. Purse rule (max bid)</h3><ul><li>A team must always keep enough money to fill all its other empty slots at base prices. The app works this out from the cheapest players still available.</li><li>So <b>max bid = purse left − money needed for the other empty slots</b>. Each team panel shows its max bid, and the app does not allow a bid above it.</li><li>Example: a team has ₹20 L left and 5 empty slots. For the 4 slots after this player it must keep the 4 cheapest available base prices, say 4 × ₹1 L = ₹4 L. Its max bid for this player is ₹20 L − ₹4 L = ₹16 L.</li></ul>
-  <h3>10. Unsold players</h3><ul><li>A player can be marked UNSOLD only if <b>no bid</b> has been made for him and he is not a wicket-keeper.</li><li>Unsold players are auctioned again in an <b>unsold round</b> after Draw 5 is finished. The auctioneer starts it with the button that appears then.</li><li>They come back in the same draw order (Tier 1 unsold first, then Tier 2 and so on), picked at random inside each draw.</li><li>In the unsold round, a player's base price drops to <b>₹1 L</b>. If his base was already below ₹1 L, it stays the same. Bidding and all other rules work as normal.</li><li>Wicket-keepers are never in the unsold round (they cannot go unsold), and a keeper's base price never comes down.</li></ul>
-  <h3>11. If a team runs out of money</h3><ul><li>If a team still needs players but has less than ${fmt(S.settings.base)} left, it cannot buy any more.</li><li>The other team then picks the players it still needs, free, one by one, from everyone left (inside its limits) until it has ${SQUAD}.</li><li>The players still left after that go to the team that ran out of money, at ₹0.</li></ul>
+  <h3>9. Purse rule (max bid)</h3><ul><li><b>Pool A minimums come first.</b> A team must always keep enough money to buy every Pool A player it still needs to reach its Pool A minimums (${Object.entries(LIMITS[A]).filter(([k,v])=>k!=='total'&&v[0]>0).map(([k,v])=>v[0]+' '+k.toLowerCase()+(v[0]>1?'s':'')).join(', ')}), at the base prices of the cheapest Pool A players still left in those roles.</li><li>On top of that, it must keep enough for all its other empty slots at the cheapest base prices still available.</li><li>So <b>max bid = purse left − money kept for Pool A minimums − money kept for the other empty slots</b>. Each team panel shows its max bid, and the app does not allow a bid above it.</li><li>Example: a team has ₹30 L left and 6 empty slots, and is bidding for a Pool B player. It still needs 1 Pool A keeper and 1 Pool A bowler. The cheapest keeper left is ₹2 L and the cheapest bowler ₹3.5 L, so it keeps ₹5.5 L for those. For the other 3 slots it keeps the 3 cheapest base prices left, say 3 × ₹1 L = ₹3 L. Its max bid is ₹30 L − ₹5.5 L − ₹3 L = ₹21.5 L.</li></ul>
+  <h3>10. Unsold players</h3><ul><li>A player can be marked UNSOLD only if <b>no bid</b> has been made for him and he is not a wicket-keeper.</li><li>Unsold players are auctioned again in an <b>unsold round</b> after Draw 5 is finished. The auctioneer starts it with the button that appears then.</li><li>They come back in the same draw order (Tier 1 unsold first, then Tier 2 and so on), picked at random inside each draw.</li><li>In the unsold round, a <b>Pool B</b> player's base price drops to <b>₹1 L</b> (if his base was already below ₹1 L, it stays the same).</li><li><b>Pool A base prices are fixed</b> and never come down, in the unsold round or anywhere else.</li><li>Bidding and all other rules work as normal.</li><li>Wicket-keepers are never in the unsold round (they cannot go unsold), and a keeper's base price never comes down.</li></ul>
+  <h3>11. If a team runs out of money</h3><ul><li>Because of the purse rule (section 9), a team always keeps enough money for its remaining slots, so this should not happen in a normal auction.</li><li>If a team still ends up with less than ${fmt(S.settings.base)} while it still needs players, it cannot bid any more. The other team picks the players it still needs, one by one, from everyone left (inside its limits) until it has ${SQUAD}, paying each player's base price.</li><li>The players still left after that go to the team that ran out of money at their base price: a Pool B player in the unsold round at ₹1 L (or his own base if lower), a Pool A player always at his full base price. No player goes for ₹0.</li></ul>
   <h3>12. Fixing mistakes</h3><ul><li><b>Undo bid</b> removes the last bid on the player who is up now.</li><li>Right after SOLD or UNSOLD, Undo brings that player back with his bids, as if the result never happened.</li><li>If a bid was made by mistake, use Undo bid. Once all bids are undone, UNSOLD is available again.</li><li>To go further back, use Settings → Roll back (desktop) to return to an earlier lot.</li></ul>
   <h3>13. Pool C (replacements)</h3><ul><li>Pool C holds players added later as replacements. They are not in the auction.</li><li>A replacement takes the replaced player's place in his team at the same price and fills the same role slot.</li></ul></div>`}
 
@@ -1673,7 +1817,7 @@ function exportB(force){
 function importB(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>{const f=i.files[0];if(!f)return;f.text().then(t=>{let o;
   try{o=JSON.parse(t);if(!o||!Array.isArray(o.players)||!Array.isArray(o.teams)||o.teams.length<2)throw 0}catch(e){modal('Import failed','<p>That file is not a CSPL auction backup.</p>');return}
   const meta=o._backup||{};delete o._backup;
-  migrate(o);migrate2(o);migrate3(o);migrate4(o);migrate5(o);migrate6(o);const N=Object.assign(defaults(),o);N.settings=Object.assign(defaults().settings,o.settings||{});N.settings.reserve=true;
+  migrate(o);migrate2(o);migrate3(o);migrate4(o);migrate5(o);migrate6(o);migrate7(o);const N=Object.assign(defaults(),o);N.settings=Object.assign(defaults().settings,o.settings||{});N.settings.reserve=true;
   const sold=N.players.filter(p=>p.status==='sold').length;
   const when=meta.at?new Date(meta.at).toLocaleString():'unknown time';
   const stage=!N.started?'not started':N.phase==='live'?'a player on the block':N.phase==='captains'?'choosing captains':N.phase==='done'?'auction complete':'between lots';
